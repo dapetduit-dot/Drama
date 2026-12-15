@@ -904,7 +904,7 @@
 
     function getFilteredDramas() {
       let list = state.dramas.filter(d => isValidThumbnailUrl(d.cover));
-      if (state.activeNav === 'tersimpan') {
+      if (state.activeNav === 'daftar') {
         const saved = loadSavedDramaIds();
         list = list.filter(d => saved.includes(String(d.collection_id)));
       }
