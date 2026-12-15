@@ -144,7 +144,7 @@
       #public-view > header > div:first-child > :nth-child(2) { margin-left: 0; margin-right: 0; }
     }
 
-    .bottom-nav-item { min-width: 0; font-size: 0.62rem; font-weight: 650; line-height: 1; }
+    .bottom-nav-item { min-width: 0; font-size: 0.62rem; font-weight: 650; line-height: 1; color: inherit; }
     .bottom-nav-item i { flex: 0 0 auto; }
     @media (max-width: 639px) {
       #public-view { padding-bottom: calc(4.35rem + env(safe-area-inset-bottom)); }
@@ -298,15 +298,14 @@
     </main>
 
 
-    <!-- Bottom Navigation: public home only; player remains full-screen above it -->
-    <nav id="dramakita-bottom-nav" aria-label="Navigasi utama" class="fixed bottom-0 inset-x-0 z-[45] border-t border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl shadow-[0_-8px_30px_rgba(0,0,0,.12)]">
-      <div class="max-w-xl mx-auto grid grid-cols-6 items-stretch px-1 pt-1.5 pb-[max(.4rem,env(safe-area-inset-bottom))]">
-        <button onclick="navigateBottom('beranda')" data-bottom-nav="beranda" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-brand-500" aria-current="page"><i data-lucide="house" class="w-5 h-5"></i><span>Beranda</span></button>
-        <button onclick="navigateBottom('untukmu')" data-bottom-nav="untukmu" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500"><i data-lucide="sparkles" class="w-5 h-5"></i><span>Untukmu</span></button>
-        <button onclick="navigateBottom('drama')" data-bottom-nav="drama" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500"><i data-lucide="clapperboard" class="w-5 h-5"></i><span>Drama</span></button>
-        <button onclick="navigateBottom('tersimpan')" data-bottom-nav="tersimpan" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500"><i data-lucide="bookmark" class="w-5 h-5"></i><span>Tersimpan</span></button>
-        <button onclick="navigateBottom('gift')" data-bottom-nav="gift" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500"><i data-lucide="gift" class="w-5 h-5"></i><span>Gift</span></button>
-        <button onclick="navigateBottom('akun')" data-bottom-nav="akun" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500"><i data-lucide="user-round" class="w-5 h-5"></i><span>Akun</span></button>
+    <!-- Bottom Navigation: five-tab short drama layout -->
+    <nav id="dramakita-bottom-nav" aria-label="Navigasi utama" class="fixed bottom-0 inset-x-0 z-[45] border-t border-white/10 bg-black/95 text-white backdrop-blur-xl shadow-[0_-8px_30px_rgba(0,0,0,.3)]">
+      <div class="max-w-xl mx-auto grid grid-cols-5 items-stretch px-1 pt-1.5 pb-[max(.4rem,env(safe-area-inset-bottom))]">
+        <button onclick="navigateBottom('cuplikan')" data-bottom-nav="cuplikan" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-yellow-400" aria-current="page"><i data-lucide="clapperboard" class="w-5 h-5"></i><span>Cuplikan</span></button>
+        <button onclick="navigateBottom('temukan')" data-bottom-nav="temukan" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i data-lucide="compass" class="w-5 h-5"></i><span>Temukan</span></button>
+        <button onclick="navigateBottom('hadiah')" data-bottom-nav="hadiah" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i data-lucide="gift" class="w-5 h-5"></i><span>Hadiah</span></button>
+        <button onclick="navigateBottom('daftar')" data-bottom-nav="daftar" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i data-lucide="bookmark" class="w-5 h-5"></i><span>Daftar Saya</span></button>
+        <button onclick="navigateBottom('saya')" data-bottom-nav="saya" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i data-lucide="user-round" class="w-5 h-5"></i><span>Saya</span></button>
       </div>
     </nav>
     <div id="bottom-nav-sheet" class="hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm items-end justify-center" onclick="if(event.target===this) closeBottomNavSheet()">
@@ -1106,47 +1105,46 @@
     function setBottomNavActive(key) {
       document.querySelectorAll('[data-bottom-nav]').forEach(btn => {
         const active = btn.dataset.bottomNav === key;
-        btn.classList.toggle('text-brand-500', active);
-        btn.classList.toggle('text-slate-500', !active);
+        btn.classList.toggle('text-yellow-400', active);
+        btn.classList.toggle('text-white/55', !active);
         btn.setAttribute('aria-current', active ? 'page' : 'false');
       });
     }
     function navigateBottom(key) {
-      if (key === 'gift' || key === 'akun') { openBottomNavSheet(key); return; }
       state.activeNav = key;
-      if (key === 'beranda' || key === 'untukmu') {
-        state.selectedCategory = 'Semua';
-        state.searchQuery = '';
-        const search = document.getElementById('public-search-input');
-        if (search) search.value = '';
-        if (key === 'untukmu') state.sortBy = 'popular';
-        const sort = document.getElementById('sort-select');
-        if (sort) sort.value = state.sortBy;
+      if (key === 'cuplikan') {
+        setBottomNavActive(key);
+        closeBottomNavSheet();
+        const firstDrama = state.dramas.find(d => isValidThumbnailUrl(d.cover));
+        if (!firstDrama) { showToast('Drama sedang dimuat. Coba beberapa saat lagi.', 'info'); return; }
+        // Cuplikan starts playing the first available drama from episode 1.
+        openVerticalPlayer(firstDrama.collection_id, 1);
+        return;
+      }
+      if (key === 'hadiah' || key === 'saya') {
+        setBottomNavActive(key);
+        openBottomNavSheet(key === 'hadiah' ? 'gift' : 'akun');
+        return;
+      }
+      state.searchQuery = '';
+      const search = document.getElementById('public-search-input');
+      if (search) search.value = '';
+      state.selectedCategory = 'Semua';
+      if (key === 'temukan') {
         const title = document.getElementById('active-category-title');
-        if (title) title.textContent = key === 'untukmu' ? 'Rekomendasi Untukmu' : 'Semua Drama';
+        if (title) title.textContent = 'Temukan Drama';
         renderCategoryBar();
         renderDramaGrid();
         setBottomNavActive(key);
         window.scrollTo({top: 0, behavior: 'smooth'});
-      } else if (key === 'drama') {
-        state.selectedCategory = 'Semua';
-        renderCategoryBar();
-        renderDramaGrid();
-        setBottomNavActive(key);
-        const target = document.getElementById('active-category-title');
-        if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
-      } else if (key === 'tersimpan') {
-        state.searchQuery = '';
-        const search = document.getElementById('public-search-input');
-        if (search) search.value = '';
-        state.selectedCategory = 'Semua';
+      } else if (key === 'daftar') {
         renderCategoryBar();
         renderDramaGrid();
         const title = document.getElementById('active-category-title');
-        if (title) title.textContent = 'Drama Tersimpan';
+        if (title) title.textContent = 'Daftar Saya';
         setBottomNavActive(key);
         window.scrollTo({top: 0, behavior: 'smooth'});
-        if (!loadSavedDramaIds().length) showToast('Belum ada drama tersimpan. Tekan ikon bookmark pada poster.', 'error');
+        if (!loadSavedDramaIds().length) showToast('Daftar Saya masih kosong. Simpan drama melalui ikon bookmark pada poster.', 'info');
       }
     }
     function openBottomNavSheet(kind) {
