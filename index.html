@@ -2058,7 +2058,8 @@
 
     function scrollToEpisodeSlide(idx, smooth = true) {
       const container = document.getElementById('tiktok-feed-container');
-      if (!container || idx < 0 || idx >= state.activeEpisodeList.length) return;
+      const feedLength = isDramaPreviewFeed ? previewFeedDramas.length : state.activeEpisodeList.length;
+      if (!container || idx < 0 || idx >= feedLength) return;
       const targetSlide = container.querySelector(`[data-slide-idx="${idx}"]`);
       if (targetSlide) {
         targetSlide.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
