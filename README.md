@@ -33,3 +33,6 @@ Jangan arahkan domain produksi sebelum preview diverifikasi.
 - Admin Studio masih menggunakan PIN sisi-klien bawaan untuk sementara. PIN tersebut bukan autentikasi server-side dan dapat diketahui dari source HTML.
 - Aturan `robots.txt` dan `noindex` bukan pengganti autentikasi atau pembatasan akses.
 - Jangan menyimpan secret/API key privat di repository publik.
+
+## Status preview
+Project Cloudflare Pages: `dramakita` (`dramakita-84l.pages.dev`). Branch staging digunakan sebagai branch produksi khusus project preview ini; domain custom belum diaktifkan.
