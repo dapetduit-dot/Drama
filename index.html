@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css" />
   <!-- HLS.js untuk memutar stream .m3u8 jika API mengembalikan HLS -->
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
@@ -1187,9 +1187,7 @@
           try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
         });
       }
-
-      
-
+    }
 
     // Bottom navigation and locally saved drama collection
     const STORAGE_KEY_SAVED = 'dramakita_saved_drama_v1';
@@ -1318,7 +1316,8 @@
           </div>
         </div>`;
       renderBannerSlot('adsense-reward-center-container','adsense-reward-center-slot-inner',Boolean(state.settings.adsHomeBottomEnabled),state.settings.adsHomeBottomSlot,'Slot Iklan Halaman Hadiah (Responsive)');
-      
+    }
+
     function handleRewardTask(action) {
       if(action==='watch') { closeBottomNavSheet(); navigateBottom('cuplikan'); return; }
       const messages={ad:'Reward iklan belum dihubungkan ke format iklan reward resmi.',invite:'Undangan teman memerlukan akun dan kode referral.',daily:'Misi tambahan akan segera tersedia.',reserve:'Katalog penukaran hadiah belum tersedia.',chest:'Peti harta akan hadir pada pembaruan berikutnya.',game:'Mini game koin belum diaktifkan.'};
@@ -1368,7 +1367,8 @@
         renderProfilePage();
       }
       sheet.classList.remove('hidden'); sheet.classList.add('flex');
-      
+    }
+
     function renderProfilePage() {
       const content=document.getElementById('bottom-nav-sheet-content'); if(!content)return;
       const saved=loadSavedDramaIds(),reward=getRewardData();
@@ -1395,7 +1395,8 @@
           </div>
           <div class="mt-7 pb-5 space-y-2"><button onclick="triggerPWAInstall()" class="w-full rounded-xl bg-white/10 py-3 text-sm font-semibold flex items-center justify-center gap-2"><i class="fa-solid fa-download w-4 h-4"></i>Install DramaKita</button><button onclick="openAccountAuth()" class="w-full rounded-xl bg-yellow-400 text-black py-3 text-sm font-extrabold">Login / Daftar</button><p class="text-center text-[10px] text-white/30 pt-3">Masuk untuk menyinkronkan koleksi dan reward di berbagai perangkat.</p></div>
         </div>`;
-      
+    }
+
     function handleProfileShortcut(index) {
       if(index===0){triggerPWAInstall();return;}
       const labels=['Unduh','Kotak Masuk','Pengingat','Bahasa','Preferensi'];
