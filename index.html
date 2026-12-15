@@ -193,7 +193,7 @@
         <form id="account-auth-form" onsubmit="submitAccountAuth(event)" class="space-y-3">
           <input id="auth-name" type="text" autocomplete="name" placeholder="Nama lengkap" class="hidden w-full rounded-xl bg-white/10 border border-white/10 px-4 py-3 text-sm outline-none focus:border-yellow-400">
           <input id="auth-email" type="email" required autocomplete="email" placeholder="Alamat Gmail / email" class="w-full rounded-xl bg-white/10 border border-white/10 px-4 py-3 text-sm outline-none focus:border-yellow-400">
-          <input id="auth-password" type="password" required minlength="6" autocomplete="current-password" placeholder="Kata sandi (minimal 6 karakter)" class="w-full rounded-xl bg-white/10 border border-white/10 px-4 py-3 text-sm outline-none focus:border-yellow-400">
+          <input id="auth-password" type="password" required minlength="10" autocomplete="current-password" placeholder="Kata sandi (minimal 6 karakter)" class="w-full rounded-xl bg-white/10 border border-white/10 px-4 py-3 text-sm outline-none focus:border-yellow-400">
           <button id="auth-submit" type="submit" class="w-full rounded-xl bg-yellow-400 text-black py-3 font-extrabold text-sm">Masuk</button>
         </form>
         <button onclick="sendAccountPasswordReset()" class="mt-3 w-full text-xs text-white/50 underline">Lupa kata sandi?</button>
@@ -1343,72 +1343,23 @@
     }
 
 
-    // Supabase Auth: isi URL dan publishable/anon key setelah project DramaKita ditentukan.
-    const DRAMAKITA_SUPABASE_URL = '';
-    const DRAMAKITA_SUPABASE_ANON_KEY = '';
-    let dramaSupabaseClient = null;
+    const DRAMAKITA_API = 'https://dramakita-api.damolkasepatu.workers.dev';
     let accountAuthMode = 'login';
-    function getDramaSupabase() {
-      if (dramaSupabaseClient) return dramaSupabaseClient;
-      if (!DRAMAKITA_SUPABASE_URL || !DRAMAKITA_SUPABASE_ANON_KEY || !window.supabase?.createClient) return null;
-      dramaSupabaseClient = window.supabase.createClient(DRAMAKITA_SUPABASE_URL, DRAMAKITA_SUPABASE_ANON_KEY);
-      return dramaSupabaseClient;
+    async function apiAuth(path,body,method='POST') {
+      const response=await fetch(DRAMAKITA_API+path,{method,credentials:'include',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+      const data=await response.json().catch(()=>({error:'Respons server tidak valid.'}));
+      if(!response.ok) throw new Error(data.error||'Permintaan gagal.');
+      return data;
     }
-    function openAccountAuth() {
-      const modal=document.getElementById('account-auth-modal'); if(!modal)return;
-      modal.classList.remove('hidden'); modal.classList.add('flex'); setAuthMode('login');
-    }
-    function closeAccountAuth() {
-      const modal=document.getElementById('account-auth-modal'); if(modal){modal.classList.add('hidden');modal.classList.remove('flex');}
-    }
-    function setAuthMode(mode) {
-      accountAuthMode=mode==='signup'?'signup':'login';
-      const signup=accountAuthMode==='signup';
-      document.getElementById('auth-name').classList.toggle('hidden',!signup);
-      document.getElementById('auth-name').required=signup;
-      document.getElementById('auth-password').autocomplete=signup?'new-password':'current-password';
-      document.getElementById('auth-heading').textContent=signup?'Buat akun DramaKita':'Selamat datang';
-      document.getElementById('auth-submit').textContent=signup?'Daftar sekarang':'Masuk';
-      document.getElementById('auth-tab-login').className='rounded-lg py-2 text-sm font-bold '+(!signup?'bg-yellow-400 text-black':'text-white/60');
-      document.getElementById('auth-tab-signup').className='rounded-lg py-2 text-sm font-bold '+(signup?'bg-yellow-400 text-black':'text-white/60');
-    }
-    async function signInDramaProvider(provider) {
-      if(provider==='tiktok') { showToast('Login TikTok memerlukan aplikasi OAuth TikTok dan endpoint callback khusus. Belum diaktifkan.', 'info'); return; }
-      const client=getDramaSupabase();
-      if(!client) { showToast('Supabase Auth belum dikonfigurasi. Hubungkan project DramaKita dan aktifkan provider Google/Facebook.', 'error'); return; }
-      const {error}=await client.auth.signInWithOAuth({provider,options:{redirectTo:location.origin}});
-      if(error)showToast(error.message,'error');
-    }
-    async function submitAccountAuth(event) {
-      event.preventDefault();
-      const client=getDramaSupabase();
-      if(!client){showToast('Supabase Auth belum dikonfigurasi. Login belum dapat diproses.', 'error');return;}
-      const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;
-      const result=accountAuthMode==='signup'
-        ? await client.auth.signUp({email,password,options:{data:{full_name:document.getElementById('auth-name').value.trim()},emailRedirectTo:location.origin}})
-        : await client.auth.signInWithPassword({email,password});
-      if(result.error){showToast(result.error.message,'error');return;}
-      if(accountAuthMode==='signup'){showToast('Pendaftaran berhasil. Periksa email untuk verifikasi.');return;}
-      closeAccountAuth();showToast('Berhasil masuk ke DramaKita.');
-      renderProfilePage();
-    }
-    async function sendAccountPasswordReset() {
-      const client=getDramaSupabase(),email=document.getElementById('auth-email').value.trim();
-      if(!client){showToast('Supabase Auth belum dikonfigurasi.','error');return;}
-      if(!email){showToast('Masukkan email terlebih dahulu.','error');return;}
-      const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin});
-      showToast(error?error.message:'Tautan reset kata sandi telah dikirim.');
-    }
-    async function refreshAccountSession() {
-      const client=getDramaSupabase(); if(!client)return;
-      const {data}=await client.auth.getUser();
-      const user=data?.user;
-      const name=user?.user_metadata?.full_name||user?.email?.split('@')[0]||'Pengguna DramaKita';
-      const heading=document.getElementById('account-display-name'),emailEl=document.getElementById('account-display-email');
-      if(heading)heading.textContent=user?name:'Pengunjung';
-      if(emailEl)emailEl.textContent=user?.email||'Belum login · Mode pengunjung';
-    }
-\n    // 7. PUBLIC INTERACTION HANDLERS
+    function openAccountAuth(){const m=document.getElementById('account-auth-modal');if(m){m.classList.remove('hidden');m.classList.add('flex');setAuthMode('login');}}
+    function closeAccountAuth(){const m=document.getElementById('account-auth-modal');if(m){m.classList.add('hidden');m.classList.remove('flex');}}
+    function setAuthMode(mode){accountAuthMode=mode==='signup'?'signup':'login';const signup=accountAuthMode==='signup';document.getElementById('auth-name').classList.toggle('hidden',!signup);document.getElementById('auth-name').required=signup;document.getElementById('auth-password').minLength=10;document.getElementById('auth-password').autocomplete=signup?'new-password':'current-password';document.getElementById('auth-heading').textContent=signup?'Buat akun DramaKita':'Selamat datang';document.getElementById('auth-submit').textContent=signup?'Daftar sekarang':'Masuk';document.getElementById('auth-tab-login').className='rounded-lg py-2 text-sm font-bold '+(!signup?'bg-yellow-400 text-black':'text-white/60');document.getElementById('auth-tab-signup').className='rounded-lg py-2 text-sm font-bold '+(signup?'bg-yellow-400 text-black':'text-white/60');}
+    async function signInDramaProvider(provider){showToast(provider==='tiktok'?'Login TikTok akan diaktifkan setelah aplikasi TikTok Developer disetujui.':provider==='google'?'Login Google memerlukan konfigurasi OAuth Google.':'Login Facebook memerlukan konfigurasi OAuth Facebook.','info');}
+    async function submitAccountAuth(event){event.preventDefault();const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;try{if(accountAuthMode==='signup'){const name=document.getElementById('auth-name').value.trim();const data=await apiAuth('/auth/register',{name,email,password});showToast(data.message||'Akun berhasil dibuat.');setAuthMode('login');}else{await apiAuth('/auth/login',{email,password});closeAccountAuth();showToast('Berhasil masuk ke DramaKita.');await refreshAccountSession();renderProfilePage();}}catch(e){showToast(e.message,'error');}}
+    async function refreshAccountSession(){try{const data=await apiAuth('/auth/me',null,'GET'),user=data.user;const heading=document.getElementById('account-display-name'),emailEl=document.getElementById('account-display-email');if(heading)heading.textContent=user?.display_name||user?.name||'Pengunjung';if(emailEl)emailEl.textContent=user?.email||'Belum login · Mode pengunjung';}catch{}}
+    async function sendAccountPasswordReset(){showToast('Fitur reset kata sandi melalui email akan diaktifkan setelah layanan pengiriman email dikonfigurasi.','info');}
+    async function logoutDramaAccount(){try{await apiAuth('/auth/logout',{});await refreshAccountSession();renderProfilePage();showToast('Anda sudah keluar.');}catch(e){showToast(e.message,'error');}}
+    // 7. PUBLIC INTERACTION HANDLERS
     function selectCategory(cat) {
       state.selectedCategory = cat;
       renderCategoryBar();
