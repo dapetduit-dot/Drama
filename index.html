@@ -1162,10 +1162,10 @@
     function getRewardData() {
       try {
         const v = JSON.parse(localStorage.getItem(REWARD_STORAGE_KEY) || '{}');
-        return {coins:Math.max(0,Number(v.coins)||0),lastCheckin:v.lastCheckin||'',streak:Math.max(0,Number(v.streak)||0),watchedSeconds:Math.max(0,Number(v.watchedSeconds)||0),watchClaims:Array.isArray(v.watchClaims)?v.watchClaims:[]};
+        const today=rewardTodayKey(); return {coins:Math.max(0,Number(v.coins)||0),lastCheckin:v.lastCheckin||'',streak:Math.max(0,Number(v.streak)||0),watchedSeconds:v.watchDate===today?Math.max(0,Number(v.watchedSeconds)||0):0,watchClaims:v.watchDate===today&&Array.isArray(v.watchClaims)?v.watchClaims:[],watchDate:today};
       } catch(e) { return {coins:0,lastCheckin:'',streak:0,watchedSeconds:0,watchClaims:[]}; }
     }
-    function saveRewardData(data) { localStorage.setItem(REWARD_STORAGE_KEY, JSON.stringify(data)); }
+    function saveRewardData(data) { data.watchDate=rewardTodayKey(); localStorage.setItem(REWARD_STORAGE_KEY, JSON.stringify(data)); }
     function formatRewardNumber(n) { return new Intl.NumberFormat('id-ID').format(n); }
     function renderRewardCenter() {
       const content=document.getElementById('bottom-nav-sheet-content'); if(!content)return;
