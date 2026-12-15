@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" />
   <!-- HLS.js untuk memutar stream .m3u8 jika API mengembalikan HLS -->
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
@@ -214,7 +214,7 @@
         <!-- Logo & App Title -->
         <div class="flex items-center gap-2.5 shrink-0 cursor-pointer" onclick="resetFilters()">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-rose-600 flex items-center justify-center text-white shadow-lg shadow-brand-500/25">
-            <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+            <i class="fa-solid fa-play w-5 h-5"></i></i>
           </div>
           <div>
             <h1 id="header-app-name" class="font-extrabold text-lg tracking-tight leading-none">DramaKita</h1>
@@ -225,7 +225,7 @@
         <!-- Search Bar -->
         <div class="flex-1 max-w-md mx-2">
           <div class="relative">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <i class="fa-solid fa-magnifying-glass w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i></i>
             <input 
               type="text" 
               id="public-search-input"
@@ -244,7 +244,7 @@
             class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-brand-500/10 hover:bg-brand-500/20 text-brand-500 transition"
             title="Muat Katalog Terbaru dari PineDrama API"
           >
-            <i id="sync-pinedrama-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <i class="fa-solid fa-arrows-rotate w-3.5 h-3.5"></i></i>
             <span class="hidden sm:inline">PineDrama Live</span>
           </button>
 
@@ -254,7 +254,7 @@
             class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition"
             title="Install Aplikasi PWA"
           >
-            <i data-lucide="download" class="w-3.5 h-3.5 text-brand-500"></i>
+            <i class="fa-solid fa-download w-3.5 h-3.5 text-brand-500"></i></i>
             <span>Install</span>
           </button>
 
@@ -263,7 +263,7 @@
             class="p-2.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition"
             title="Ganti Tema"
           >
-            <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+            <i class="fa-solid fa-sun w-4 h-4"></i></i>
           </button>
         </div>
       </div>
@@ -320,7 +320,7 @@
       <!-- Empty State -->
       <div id="empty-state" class="hidden py-20 text-center">
         <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center mx-auto mb-4 text-slate-400">
-          <i data-lucide="film" class="w-8 h-8"></i>
+          <i class="fa-solid fa-film w-8 h-8"></i></i>
         </div>
         <h3 class="text-base font-bold mb-1">Drama tidak ditemukan</h3>
         <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Coba kata kunci pencarian lain atau pilih kategori "Semua".</p>
@@ -334,18 +334,18 @@
     <!-- Bottom Navigation: five-tab short drama layout -->
     <nav id="dramakita-bottom-nav" aria-label="Navigasi utama" class="fixed bottom-0 inset-x-0 z-[45] border-t border-white/10 bg-black/95 text-white backdrop-blur-xl shadow-[0_-8px_30px_rgba(0,0,0,.3)]">
       <div class="max-w-xl mx-auto grid grid-cols-5 items-stretch px-1 pt-1.5 pb-[max(.4rem,env(safe-area-inset-bottom))]">
-        <button onclick="navigateBottom('cuplikan')" data-bottom-nav="cuplikan" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-yellow-400" aria-current="page"><i data-lucide="clapperboard" class="w-5 h-5"></i><span>Cuplikan</span></button>
-        <button onclick="navigateBottom('temukan')" data-bottom-nav="temukan" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i data-lucide="compass" class="w-5 h-5"></i><span>Temukan</span></button>
-        <button onclick="navigateBottom('hadiah')" data-bottom-nav="hadiah" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i data-lucide="gift" class="w-5 h-5"></i><span>Hadiah</span></button>
-        <button onclick="navigateBottom('daftar')" data-bottom-nav="daftar" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i data-lucide="bookmark" class="w-5 h-5"></i><span>Daftar Saya</span></button>
-        <button onclick="navigateBottom('saya')" data-bottom-nav="saya" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i data-lucide="user-round" class="w-5 h-5"></i><span>Akun</span></button>
+        <button onclick="navigateBottom('cuplikan')" data-bottom-nav="cuplikan" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-yellow-400" aria-current="page"><i class="fa-solid fa-clapperboard w-5 h-5"></i></i><span>Cuplikan</span></button>
+        <button onclick="navigateBottom('temukan')" data-bottom-nav="temukan" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i class="fa-solid fa-compass w-5 h-5"></i></i><span>Temukan</span></button>
+        <button onclick="navigateBottom('hadiah')" data-bottom-nav="hadiah" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i class="fa-solid fa-gift w-5 h-5"></i></i><span>Hadiah</span></button>
+        <button onclick="navigateBottom('daftar')" data-bottom-nav="daftar" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i class="fa-solid fa-bookmark w-5 h-5"></i></i><span>Daftar Saya</span></button>
+        <button onclick="navigateBottom('saya')" data-bottom-nav="saya" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i class="fa-solid fa-user w-5 h-5"></i></i><span>Akun</span></button>
       </div>
     </nav>
     <div id="bottom-nav-sheet" class="hidden fixed inset-0 z-[35] items-stretch justify-center" aria-live="polite">
       <section class="w-full h-full max-w-none rounded-none shadow-none flex flex-col overflow-hidden">
         <div id="bottom-nav-sheet-titlebar" class="flex items-center justify-between px-5 py-3 border-b border-black/5">
           <h2 id="bottom-nav-sheet-title" class="font-extrabold text-lg">Hadiah</h2>
-          <button onclick="closeBottomNavSheet()" class="w-9 h-9 rounded-full bg-black/5 flex items-center justify-center" aria-label="Tutup halaman"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <button onclick="closeBottomNavSheet()" class="w-9 h-9 rounded-full bg-black/5 flex items-center justify-center" aria-label="Tutup halaman"><i class="fa-solid fa-xmark w-5 h-5"></i></i></button>
         </div>
         <div id="bottom-nav-sheet-content" class="text-sm"></div>
       </section>
@@ -375,7 +375,7 @@
     <!-- Top Floating Header Overlay -->
     <div id="player-top-overlay" class="player-ui-overlay fixed top-0 inset-x-0 z-30 bg-gradient-to-b from-black/80 via-black/40 to-transparent px-4 pt-4 pb-8 flex items-center justify-between pointer-events-none">
       <button onclick="closeVerticalPlayer()" class="pointer-events-auto flex items-center gap-2 px-3 py-2 rounded-full bg-black/50 hover:bg-black/80 backdrop-blur-md border border-white/15 text-xs font-semibold transition">
-        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <i class="fa-solid fa-arrow-left w-4 h-4"></i></i>
         <span>Beranda</span>
       </button>
 
@@ -385,7 +385,7 @@
       </div>
 
       <button onclick="toggleEpisodeDrawer()" class="pointer-events-auto flex items-center gap-1.5 px-3 py-2 rounded-full bg-brand-600/90 hover:bg-brand-600 text-xs font-bold shadow-lg transition">
-        <i data-lucide="list-video" class="w-4 h-4"></i>
+        <i class="fa-solid fa-list w-4 h-4"></i></i>
         <span>Eps</span>
       </button>
     </div>
@@ -437,7 +437,7 @@
             <p id="drawer-drama-meta" class="text-[11px] text-slate-400 mt-0.5">0 Episode</p>
           </div>
           <button onclick="toggleEpisodeDrawer()" class="p-2 rounded-full bg-slate-800 text-slate-300 hover:text-white">
-            <i data-lucide="x" class="w-4 h-4"></i>
+            <i class="fa-solid fa-xmark w-4 h-4"></i></i>
           </button>
         </div>
         <div id="drawer-episode-grid" class="grid grid-cols-5 gap-2 overflow-y-auto py-4 pr-1">
@@ -1072,7 +1072,7 @@
               />
               
               <button type="button" onclick="event.stopPropagation(); toggleSavedDrama('${String(drama.collection_id).replace(/'/g, "\\'")}')" aria-label="${isSaved ? 'Hapus dari tersimpan' : 'Simpan drama'}" class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-black/55 backdrop-blur text-white flex items-center justify-center border border-white/20 hover:bg-brand-600 transition">
-                <i data-lucide="${isSaved ? 'bookmark-check' : 'bookmark'}" class="w-4 h-4"></i>
+                <i class="fa-solid fa-bookmark" class="w-4 h-4"></i>
               </button>
               <!-- Top Badges -->
               <div class="absolute top-2.5 left-2.5 right-12 flex items-center justify-between gap-1 pointer-events-none">
@@ -1087,7 +1087,7 @@
                 </span>
                 ${showViews ? `
                   <span class="text-[11px] font-medium flex items-center gap-1 text-slate-200">
-                    <i data-lucide="play" class="w-3 h-3 fill-current"></i>
+                    <i class="fa-solid fa-play w-3 h-3"></i></i>
                     ${formatViews(drama.views)}
                   </span>
                 ` : ''}
@@ -1120,8 +1120,7 @@
         });
       }
 
-      if (window.lucide) lucide.createIcons();
-    }
+      
 
 
     // Bottom navigation and locally saved drama collection
@@ -1251,8 +1250,7 @@
           </div>
         </div>`;
       renderBannerSlot('adsense-reward-center-container','adsense-reward-center-slot-inner',Boolean(state.settings.adsHomeBottomEnabled),state.settings.adsHomeBottomSlot,'Slot Iklan Halaman Hadiah (Responsive)');
-      if(window.lucide)lucide.createIcons();
-    }
+      
     function handleRewardTask(action) {
       if(action==='watch') { closeBottomNavSheet(); navigateBottom('cuplikan'); return; }
       const messages={ad:'Reward iklan belum dihubungkan ke format iklan reward resmi.',invite:'Undangan teman memerlukan akun dan kode referral.',daily:'Misi tambahan akan segera tersedia.',reserve:'Katalog penukaran hadiah belum tersedia.',chest:'Peti harta akan hadir pada pembaruan berikutnya.',game:'Mini game koin belum diaktifkan.'};
@@ -1302,8 +1300,7 @@
         renderProfilePage();
       }
       sheet.classList.remove('hidden'); sheet.classList.add('flex');
-      if(window.lucide)lucide.createIcons();
-    }
+      
     function renderProfilePage() {
       const content=document.getElementById('bottom-nav-sheet-content'); if(!content)return;
       const saved=loadSavedDramaIds(),reward=getRewardData();
@@ -1311,7 +1308,7 @@
       const history=recent.length?recent.map(d=>`<article class="flex gap-3 items-center py-3 border-b border-white/10"><img src="${d.cover}" alt="" class="w-16 h-22 h-20 rounded-lg object-cover bg-white/10"><div class="min-w-0 flex-1"><p class="font-semibold text-sm line-clamp-2">${d.title}</p><p class="text-xs text-white/50 mt-1">${d.categories||'Drama'} </p><p class="text-xs text-white/40 mt-1">Tersimpan · Episode terakhir tidak tersedia</p></div></article>`).join(''):'<div class="py-8 text-center text-sm text-white/40">Belum ada drama tersimpan. Simpan drama dari halaman Temukan untuk melihatnya di sini.</div>';
       content.innerHTML=`
         <div class="max-w-3xl mx-auto px-5 pt-6">
-          <div class="flex items-center justify-between mb-6"><span class="text-xs text-white/40">PROFIL PENGGUNA</span><button onclick="toggleTheme()" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center" aria-label="Pengaturan"><i data-lucide="settings" class="w-5 h-5"></i></button></div>
+          <div class="flex items-center justify-between mb-6"><span class="text-xs text-white/40">PROFIL PENGGUNA</span><button onclick="toggleTheme()" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center" aria-label="Pengaturan"><i class="fa-solid fa-gear w-5 h-5"></i></i></button></div>
           <div id="account-identity" class="flex items-center gap-4">
             <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-indigo-700 flex items-center justify-center text-2xl font-black">D</div>
             <div class="min-w-0"><h2 id="account-display-name" class="text-xl sm:text-2xl font-extrabold truncate">Pengunjung</h2><p id="account-display-email" class="text-sm text-white/50 mt-1">Belum login · Mode pengunjung</p><span class="inline-flex mt-2 rounded-full bg-white/10 px-3 py-1 text-[10px] text-white/60">GUEST MEMBER</span></div>
@@ -1321,17 +1318,16 @@
             <button onclick="navigateBottom('hadiah')" class="rounded-2xl bg-gradient-to-br from-yellow-200 to-yellow-500 text-slate-950 text-left p-4 min-h-32"><span class="text-xs font-bold">REWARD</span><b class="block text-2xl mt-2">🟡 +${formatRewardNumber(reward.coins)}</b><span class="text-xs">Lihat hadiah ›</span></button>
           </div>
           <div class="grid grid-cols-4 sm:grid-cols-5 gap-3 mt-7 text-center">
-            ${[{icon:'download',name:'Unduh'},{icon:'mail',name:'Kotak Masuk'},{icon:'bell',name:'Pengingat'},{icon:'languages',name:'Bahasa'},{icon:'sliders-horizontal',name:'Preferensi'}].map((x,i)=>`<button onclick="handleProfileShortcut(${i})" class="flex flex-col items-center gap-2 text-white/70"><span class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center"><i data-lucide="${x.icon}" class="w-5 h-5"></i></span><span class="text-[10px]">${x.name}</span></button>`).join('')}
+            ${[{icon:'download',name:'Unduh'},{icon:'mail',name:'Kotak Masuk'},{icon:'bell',name:'Pengingat'},{icon:'languages',name:'Bahasa'},{icon:'sliders-horizontal',name:'Preferensi'}].map((x,i)=>`<button onclick="handleProfileShortcut(${i})" class="flex flex-col items-center gap-2 text-white/70"><span class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center"><i class="fa-solid fa-${({download:"download",mail:"envelope",bell:"bell",languages:"language","sliders-horizontal":"sliders"}[x.icon] || "circle-question")}" class="w-5 h-5"></i></span><span class="text-[10px]">${x.name}</span></button>`).join('')}
           </div>
           <div class="border-t border-white/10 mt-7 pt-6">
-            <div class="flex items-center gap-5 text-sm font-bold"><span class="text-yellow-400 border-b-2 border-yellow-400 pb-2">Riwayat</span><span class="text-white/40">Koleksi</span><span class="text-white/40">Suka</span><span class="ml-auto text-white/40"><i data-lucide="list-filter" class="w-4 h-4"></i></span></div>
+            <div class="flex items-center gap-5 text-sm font-bold"><span class="text-yellow-400 border-b-2 border-yellow-400 pb-2">Riwayat</span><span class="text-white/40">Koleksi</span><span class="text-white/40">Suka</span><span class="ml-auto text-white/40"><i class="fa-solid fa-filter w-4 h-4"></i></i></span></div>
             <div class="flex gap-2 mt-4"><span class="rounded-full bg-yellow-400 text-black px-4 py-2 text-xs font-bold">SEMUA</span><span class="rounded-full bg-white/10 px-4 py-2 text-xs text-white/60">Tersimpan</span></div>
             <p class="text-xs text-white/40 mt-6 mb-1">Drama tersimpan · ${saved.length}</p>${history}
           </div>
-          <div class="mt-7 pb-5 space-y-2"><button onclick="triggerPWAInstall()" class="w-full rounded-xl bg-white/10 py-3 text-sm font-semibold flex items-center justify-center gap-2"><i data-lucide="download" class="w-4 h-4"></i>Install DramaKita</button><button onclick="openAccountAuth()" class="w-full rounded-xl bg-yellow-400 text-black py-3 text-sm font-extrabold">Login / Daftar</button><p class="text-center text-[10px] text-white/30 pt-3">Masuk untuk menyinkronkan koleksi dan reward di berbagai perangkat.</p></div>
+          <div class="mt-7 pb-5 space-y-2"><button onclick="triggerPWAInstall()" class="w-full rounded-xl bg-white/10 py-3 text-sm font-semibold flex items-center justify-center gap-2"><i class="fa-solid fa-download w-4 h-4"></i></i>Install DramaKita</button><button onclick="openAccountAuth()" class="w-full rounded-xl bg-yellow-400 text-black py-3 text-sm font-extrabold">Login / Daftar</button><p class="text-center text-[10px] text-white/30 pt-3">Masuk untuk menyinkronkan koleksi dan reward di berbagai perangkat.</p></div>
         </div>`;
-      if(window.lucide)lucide.createIcons();
-    }
+      
     function handleProfileShortcut(index) {
       if(index===0){triggerPWAInstall();return;}
       const labels=['Unduh','Kotak Masuk','Pengingat','Bahasa','Preferensi'];
@@ -1499,8 +1495,6 @@
 
       renderVerticalFeedSlides();
       renderDrawerEpisodes();
-      if (window.lucide) lucide.createIcons();
-
       if (!Array.isArray(drama.chapters) || drama.chapters.length === 0) {
         await fetchDramaEpisodesFromDetailApi(collectionId);
       }
@@ -1538,8 +1532,7 @@
 
           renderVerticalFeedSlides();
           renderDrawerEpisodes();
-          if (window.lucide) lucide.createIcons();
-        }
+          
       } catch (err) {
         console.warn('Info detail API:', err.message);
       }
@@ -1560,7 +1553,6 @@
       document.getElementById('player-header-title').textContent = 'Cuplikan Drama';
       document.getElementById('player-header-ep').textContent = 'Episode 1';
       renderDramaPreviewFeedSlides();
-      if (window.lucide) lucide.createIcons();
       const first = container.querySelector('[data-slide-idx="0"]');
       if (first) first.scrollIntoView({behavior:'auto'});
       await loadDramaPreviewSlide(0);
@@ -1578,15 +1570,15 @@
             <p id="slide-status-${idx}" class="text-xs font-medium text-white/90 px-4 text-center">Memuat Episode 1...</p>
           </div>
           <div id="slide-pause-icon-${idx}" class="hidden absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
-            <button onclick="event.stopPropagation(); toggleSlideVideoPlay(${idx})" class="pointer-events-auto w-14 h-14 rounded-full bg-black/60 border border-white/20 flex items-center justify-center text-white"><i data-lucide="play" class="w-7 h-7 fill-current"></i></button>
+            <button onclick="event.stopPropagation(); toggleSlideVideoPlay(${idx})" class="pointer-events-auto w-14 h-14 rounded-full bg-black/60 border border-white/20 flex items-center justify-center text-white"><i class="fa-solid fa-play w-7 h-7"></i></i></button>
           </div>
           <div class="player-ui-overlay absolute right-3 bottom-24 z-30 flex flex-col items-center gap-4">
             <button onclick="event.stopPropagation(); toggleSlideVideoPlay(${idx})" class="flex flex-col items-center gap-1 text-white">
-              <div class="w-10 h-10 rounded-full bg-black/50 border border-white/15 flex items-center justify-center"><i id="slide-btn-playicon-${idx}" data-lucide="pause" class="w-5 h-5"></i></div>
+              <div class="w-10 h-10 rounded-full bg-black/50 border border-white/15 flex items-center justify-center"><i class="fa-solid fa-pause w-5 h-5"></i></i></div>
               <span id="slide-btn-playtext-${idx}" class="text-[10px] font-semibold">Jeda</span>
             </button>
             <button onclick="event.stopPropagation(); if (${idx + 1} < previewFeedDramas.length) scrollToEpisodeSlide(${idx + 1})" class="flex flex-col items-center gap-1 text-white">
-              <div class="w-10 h-10 rounded-full bg-black/50 border border-white/15 flex items-center justify-center"><i data-lucide="chevron-up" class="w-5 h-5"></i></div>
+              <div class="w-10 h-10 rounded-full bg-black/50 border border-white/15 flex items-center justify-center"><i class="fa-solid fa-chevron-up w-5 h-5"></i></i></div>
               <span class="text-[10px] font-semibold">Drama berikutnya</span>
             </button>
           </div>
@@ -1595,7 +1587,7 @@
               <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-brand-600 text-white text-[10px] font-bold">EPISODE 1</span><span class="text-[11px] text-slate-300 font-medium">${formatViews(drama.views)} ditonton</span></div>
               <h3 class="font-bold text-sm sm:text-base text-white leading-snug line-clamp-2">${drama.title}</h3>
               <p class="text-xs text-slate-300 line-clamp-2">${drama.description || 'Tonton cuplikan Episode 1. Geser ke atas untuk drama berikutnya.'}</p>
-              <div class="pt-1 flex items-center gap-1.5 text-[10px] text-white/60"><i data-lucide="chevrons-up" class="w-3.5 h-3.5 animate-bounce text-brand-400"></i><span>Geser ke atas untuk judul drama berikutnya</span></div>
+              <div class="pt-1 flex items-center gap-1.5 text-[10px] text-white/60"><i class="fa-solid fa-angles-up w-3.5 h-3.5 animate-bounce text-brand-400"></i></i><span>Geser ke atas untuk judul drama berikutnya</span></div>
             </div>
           </div>
         </section>
@@ -1692,13 +1684,13 @@
           <!-- Rewarded Lock Overlay (Slot 5) -->
           <div id="slide-reward-lock-${idx}" class="${isLocked ? '' : 'hidden'} absolute inset-0 z-25 flex flex-col items-center justify-center bg-black/80 backdrop-blur-md p-6 text-center">
             <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 mb-3 shadow-lg">
-              <i data-lucide="lock" class="w-8 h-8"></i>
+              <i class="fa-solid fa-lock w-8 h-8"></i></i>
             </div>
             <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 text-[10px] font-extrabold uppercase tracking-wider mb-2">Episode VIP #${ep.index}</span>
             <h4 class="font-extrabold text-base text-white mb-1">Buka Episode Gratis</h4>
             <p class="text-xs text-slate-300 max-w-xs mb-5">Tonton iklan singkat selama 15 detik untuk membuka kunci Episode ${ep.index} secara gratis.</p>
             <button onclick="event.stopPropagation(); openRewardedModal(${idx});" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs shadow-xl shadow-amber-500/25 flex items-center gap-2 transition">
-              <i data-lucide="play-circle" class="w-4 h-4"></i>
+              <i class="fa-solid fa-circle-play w-4 h-4"></i></i>
               <span>Tonton Iklan & Buka Episode</span>
             </button>
           </div>
@@ -1706,7 +1698,7 @@
           <!-- Play/Pause Center Indicator -->
           <div id="slide-pause-icon-${idx}" class="hidden absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
             <button onclick="event.stopPropagation(); toggleSlideVideoPlay(${idx});" class="pointer-events-auto w-14 h-14 rounded-full bg-black/60 backdrop-blur-xs border border-white/20 flex items-center justify-center text-white shadow-xl">
-              <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
+              <i class="fa-solid fa-play w-7 h-7 ml-0.5"></i></i>
             </button>
           </div>
 
@@ -1714,21 +1706,21 @@
           <div class="player-ui-overlay absolute right-3 bottom-24 z-30 flex flex-col items-center gap-4">
             <button onclick="event.stopPropagation(); toggleSlideVideoPlay(${idx});" class="flex flex-col items-center gap-1 text-white/90 hover:text-brand-400 transition">
               <div class="w-10 h-10 rounded-full bg-black/50 backdrop-blur-md border border-white/15 flex items-center justify-center">
-                <i id="slide-btn-playicon-${idx}" data-lucide="pause" class="w-5 h-5"></i>
+                <i class="fa-solid fa-pause w-5 h-5"></i></i>
               </div>
               <span id="slide-btn-playtext-${idx}" class="text-[10px] font-semibold">Jeda</span>
             </button>
 
             <button onclick="event.stopPropagation(); toggleEpisodeDrawer();" class="flex flex-col items-center gap-1 text-white/90 hover:text-brand-400 transition">
               <div class="w-10 h-10 rounded-full bg-black/50 backdrop-blur-md border border-white/15 flex items-center justify-center">
-                <i data-lucide="layers" class="w-5 h-5"></i>
+                <i class="fa-solid fa-layer-group w-5 h-5"></i></i>
               </div>
               <span class="text-[10px] font-semibold">${state.activeEpisodeList.length} Eps</span>
             </button>
 
             <button onclick="event.stopPropagation(); scrollToEpisodeSlide(${idx + 1});" class="flex flex-col items-center gap-1 text-white/90 hover:text-brand-400 transition">
               <div class="w-10 h-10 rounded-full bg-black/50 backdrop-blur-md border border-white/15 flex items-center justify-center">
-                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                <i class="fa-solid fa-chevron-down w-5 h-5"></i></i>
               </div>
               <span class="text-[10px] font-semibold">Next</span>
             </button>
@@ -1745,7 +1737,7 @@
               <p class="text-xs text-slate-300 line-clamp-2">${drama.description || 'Ketuk layar untuk menyembunyikan teks • Geser ke atas untuk episode berikutnya.'}</p>
               
               <div class="pt-1 flex items-center gap-1.5 text-[10px] text-white/60">
-                <i data-lucide="chevrons-up" class="w-3.5 h-3.5 animate-bounce text-brand-400"></i>
+                <i class="fa-solid fa-angles-up w-3.5 h-3.5 animate-bounce text-brand-400"></i></i>
                 <span>Scroll / geser ke atas untuk Episode ${ep.index + 1}</span>
               </div>
             </div>
@@ -1780,7 +1772,7 @@
         inner = `
           <div class="w-full max-w-xs aspect-[9/16] rounded-3xl border-2 border-dashed border-brand-500/50 bg-gradient-to-b from-slate-900 to-slate-950 p-6 flex flex-col items-center justify-center text-center shadow-2xl">
             <span class="px-3 py-1 rounded-full bg-brand-600/20 text-brand-400 text-[10px] font-extrabold uppercase tracking-widest mb-3">Vertical Swipe Ad (9:16)</span>
-            <i data-lucide="smartphone" class="w-12 h-12 text-brand-500 mb-3"></i>
+            <i class="fa-solid fa-mobile-screen-button w-12 h-12 text-brand-500 mb-3"></i></i>
             <h4 class="font-extrabold text-base text-white mb-1">Iklan Layar Penuh</h4>
             <p class="text-xs text-slate-400 mb-6">Format paling efektif untuk Short Drama vertikal. Geser ke atas untuk melanjutkan cerita.</p>
             <button onclick="scrollToEpisodeSlide(${afterIdx + 1})" class="px-5 py-2.5 rounded-full bg-white text-slate-950 text-xs font-extrabold hover:bg-slate-200 transition">
@@ -2034,9 +2026,8 @@
       } else if (adsCustomHtml) {
         inner.innerHTML = adsCustomHtml;
       } else {
-        inner.innerHTML = `<div class="w-[300px] h-[250px] rounded-xl border border-dashed border-amber-500/40 bg-amber-500/5 flex flex-col items-center justify-center p-4 text-center"><i data-lucide="gift" class="w-10 h-10 text-amber-400 mb-2"></i><span class="text-xs font-bold text-amber-400">Slot 5: Rewarded Video Ad</span><span class="text-[11px] text-slate-400 mt-1">Hadiah: Buka Kunci Episode VIP</span></div>`;
-        if (window.lucide) lucide.createIcons();
-      }
+        inner.innerHTML = `<div class="w-[300px] h-[250px] rounded-xl border border-dashed border-amber-500/40 bg-amber-500/5 flex flex-col items-center justify-center p-4 text-center"><i class="fa-solid fa-gift w-10 h-10 text-amber-400 mb-2"></i></i><span class="text-xs font-bold text-amber-400">Slot 5: Rewarded Video Ad</span><span class="text-[11px] text-slate-400 mt-1">Hadiah: Buka Kunci Episode VIP</span></div>`;
+        
 
       modal.dataset.rewardIdx = String(idx);
       modal.classList.remove('hidden');
@@ -2217,19 +2208,18 @@
       if (video.paused) {
         video.play().catch(() => {});
         if (pauseIcon) pauseIcon.classList.add('hidden');
-        if (btnIcon) btnIcon.setAttribute('data-lucide', 'pause');
+        if (btnIcon) btnIcon.classList.replace('fa-play', 'fa-pause');
         if (btnText) btnText.textContent = 'Jeda';
         showPlayerUiOverlay();
       } else {
         video.pause();
         if (pauseIcon) pauseIcon.classList.remove('hidden');
-        if (btnIcon) btnIcon.setAttribute('data-lucide', 'play');
+        if (btnIcon) btnIcon.classList.replace('fa-pause', 'fa-play');
         if (btnText) btnText.textContent = 'Putar';
         clearTimeout(playerAutoHideTimer);
         document.getElementById('player-view').classList.remove('ui-hidden');
       }
-      if (window.lucide) lucide.createIcons();
-    }
+      
 
     function scrollToEpisodeSlide(idx, smooth = true) {
       const container = document.getElementById('tiktok-feed-container');
@@ -2329,8 +2319,7 @@
       applySettingsToPublicUI();
       renderCategoryBar();
       renderDramaGrid();
-      if (window.lucide) lucide.createIcons();
-    }
+      
 
     function applySettingsToPublicUI() {
       const headerEl = document.getElementById('header-app-name');
@@ -2348,9 +2337,8 @@
       const isDark = html.classList.contains('dark');
       const icon = document.getElementById('theme-icon');
       if (icon) {
-        icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-        if (window.lucide) lucide.createIcons();
-      }
+        icon.classList.toggle('fa-sun', isDark); icon.classList.toggle('fa-moon', !isDark);
+        
     }
 
     function showToast(message, type = 'success') {
@@ -2361,13 +2349,11 @@
       
       toast.className = `${bgClass} text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 pointer-events-auto transition-all duration-300`;
       toast.innerHTML = `
-        <i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 ${type === 'error' ? 'text-white' : 'text-emerald-400'} shrink-0"></i>
+        <i class="fa-solid fa-${type === "error" ? "circle-exclamation" : "circle-check"}" class="w-4 h-4 ${type === 'error' ? 'text-white' : 'text-emerald-400'} shrink-0"></i>
         <span>${message}</span>
       `;
       
       container.appendChild(toast);
-      if (window.lucide) lucide.createIcons();
-
       setTimeout(() => {
         toast.style.opacity = '0';
         toast.style.transform = 'translateY(10px)';
@@ -2390,8 +2376,7 @@
           refreshPublicFromAdmin();
         }
       });
-      if (window.lucide) lucide.createIcons();
-    });
+      );
   </script>
 </body>
 </html>
