@@ -220,6 +220,24 @@
       .bottom-nav-item i { font-size:1.35rem !important; width:1.55rem !important; height:1.55rem !important; }
     }
 
+
+    .dramakita-poster-fallback { position:absolute; inset:0; background:radial-gradient(circle at 50% 28%,#3b3109 0%,#17140a 42%,#090909 100%); }
+    .dramakita-poster-fallback span:first-of-type { max-width:100%; text-wrap:balance; }
+    #drama-grid article .absolute.top-2.right-2 { width:2.35rem !important; height:2.35rem !important; }
+    #drama-grid article .absolute.top-2.right-2 i { font-size:1rem !important; }
+    #sort-select { border-radius:1rem !important; }
+    #public-view main > div:first-child { margin-bottom:1rem; }
+    #category-bar button { border:1px solid #303030; }
+    #category-bar button.bg-brand-600 { background:#facc15 !important; color:#111 !important; border-color:#facc15 !important; }
+    @media(max-width:639px) {
+      #drama-grid article { border-radius:1.05rem !important; }
+      #drama-grid article > div:first-child { min-height:145px; }
+      #drama-grid article .absolute.top-2.right-2 { width:2.5rem !important; height:2.5rem !important; }
+      #drama-grid article .absolute.top-2.right-2 i { font-size:1.05rem !important; }
+      #drama-grid article .absolute.bottom-0 { padding:.65rem !important; padding-top:2.5rem !important; }
+      #drama-grid article .absolute.bottom-0 span { font-size:.7rem !important; }
+    }
+
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-200">
@@ -1057,16 +1075,17 @@
     }
 
     function handleBrokenThumbnail(cardEl, collectionId) {
-      if (cardEl) cardEl.remove();
-      state.dramas = state.dramas.filter(d => d.collection_id !== collectionId);
-      saveDramas();
-      const visibleCount = document.querySelectorAll('#drama-grid article[data-drama-card="1"]').length;
-      const badge = document.getElementById('drama-count-badge');
-      if (badge) badge.textContent = visibleCount;
-      if (visibleCount === 0) {
-        const emptyState = document.getElementById('empty-state');
-        if (emptyState) emptyState.classList.remove('hidden');
-      }
+      if (!cardEl) return;
+      const image = cardEl.querySelector('img');
+      if (!image || image.dataset.fallbackApplied === '1') return;
+      image.dataset.fallbackApplied = '1';
+      image.style.display = 'none';
+      const drama = state.dramas.find(item => String(item.collection_id) === String(collectionId));
+      const poster = document.createElement('div');
+      poster.className = 'dramakita-poster-fallback w-full h-full min-h-[150px] flex flex-col items-center justify-center text-center p-4';
+      poster.innerHTML = '<i class="fa-solid fa-film text-4xl text-yellow-400 mb-3"></i><span class="text-white text-sm font-extrabold leading-snug"></span><span class="text-yellow-400/70 text-[10px] mt-2 tracking-widest">DRAMAKITA</span>';
+      poster.querySelector('span').textContent = drama?.title || 'DramaKita';
+      image.parentElement.insertBefore(poster, image);
     }
 
     function renderDramaGrid() {
