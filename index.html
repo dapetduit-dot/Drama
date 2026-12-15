@@ -1186,6 +1186,10 @@
               <div class="grid grid-cols-5 gap-2 mt-4">${DAILY_CHECKIN.slice(0,5).map((v,i)=>`<div class="rounded-xl p-2 text-center ${i===dayIndex?'bg-yellow-100':'bg-slate-100'}"><div class="text-xl">🟡</div><b class="text-xs">${formatRewardNumber(v)}</b><p class="text-[10px] mt-1 text-slate-500">${i===dayIndex?'Hari ini':'Hari '+(i+1)}</p></div>`).join('')}</div>
               <button onclick="claimDailyCheckin()" ${checked?'disabled':''} class="w-full mt-4 rounded-full py-3 font-extrabold ${checked?'bg-slate-200 text-slate-500':'bg-yellow-400 hover:bg-yellow-500 text-slate-900'}">${checked?'Check-in hari ini sudah diklaim':'Check-in'}</button>
             </div>
+            <div id="adsense-reward-center-container" class="hidden rounded-2xl bg-white p-3 mt-3 border border-amber-100 shadow-sm">
+              <div class="flex items-center justify-between mb-2"><span class="text-[10px] font-bold tracking-widest text-slate-400 uppercase">Iklan • Sponsor</span><span class="text-[10px] text-slate-400">Advertisement</span></div>
+              <div id="adsense-reward-center-slot-inner" class="min-h-[100px] w-full flex items-center justify-center overflow-hidden rounded-xl"></div>
+            </div>
             <div class="rounded-2xl bg-white p-4 mt-3">
               <h4 class="font-bold text-base">Bonus Nonton Harian</h4><p class="text-sm mt-1"><b class="text-orange-500">${mins}/30 menit</b> waktu menonton hari ini</p>
               <div class="h-2 rounded-full bg-slate-100 mt-3 overflow-hidden"><div class="h-full bg-yellow-400 rounded-full" style="width:${Math.min(100,mins/30*100)}%"></div></div>
@@ -1195,6 +1199,7 @@
           </div>
         </div>
         <div class="px-5 py-5 bg-[#fff9d9]"><h3 class="font-extrabold text-lg">Riwayat hadiah</h3><p class="text-xs text-slate-500 mt-1">Saldo dan poin tersimpan pada perangkat ini.</p></div>`;
+      renderBannerSlot('adsense-reward-center-container','adsense-reward-center-slot-inner',Boolean(state.settings.adsHomeBottomEnabled),state.settings.adsHomeBottomSlot,'Slot Iklan Halaman Hadiah (Responsive)');
       if(window.lucide)lucide.createIcons();
     }
     function claimDailyCheckin() {
