@@ -771,7 +771,9 @@
         const parsedDramas = savedDramas ? JSON.parse(savedDramas) : null;
         if (Array.isArray(parsedDramas) && parsedDramas.length > 0) {
           state.dramas = parsedDramas.filter(d => isValidThumbnailUrl(d.cover));
-        } else {
+        }
+        // Jangan biarkan katalog kosong karena cache lama berisi poster yang sudah tidak valid.
+        if (!Array.isArray(state.dramas) || state.dramas.length === 0) {
           state.dramas = PINEDRAMA_DEMO_DATA.collections
             .map((item, idx) => normalizeDramaItem(item, idx))
             .filter(d => isValidThumbnailUrl(d.cover));
