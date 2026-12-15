@@ -143,7 +143,21 @@
       #public-view > header > div:first-child { gap: 0.6rem; }
       #public-view > header > div:first-child > :nth-child(2) { margin-left: 0; margin-right: 0; }
     }
-    @media (min-width: 1280px) {
+
+    .bottom-nav-item { min-width: 0; font-size: 0.62rem; font-weight: 650; line-height: 1; }
+    .bottom-nav-item i { flex: 0 0 auto; }
+    @media (max-width: 639px) {
+      #public-view { padding-bottom: calc(4.35rem + env(safe-area-inset-bottom)); }
+      #dramakita-bottom-nav { display: block; }
+      #dramakita-bottom-nav > div { max-width: 100%; }
+      .bottom-nav-item { padding-top: .4rem; padding-bottom: .4rem; gap: .3rem; font-size: clamp(.52rem, 2.5vw, .62rem); }
+      .bottom-nav-item i { width: 1.2rem; height: 1.2rem; }
+      #adsense-anchor-sticky { bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+    }
+    @media (min-width: 640px) {
+      #dramakita-bottom-nav { max-width: 540px; left: 50%; right: auto; transform: translateX(-50%); border: 1px solid rgba(148,163,184,.25); border-bottom: 0; border-radius: 1.1rem 1.1rem 0 0; overflow: hidden; }
+    }
+\n    @media (min-width: 1280px) {
       #drama-grid { gap: 1.35rem !important; }
       #public-view main { padding-top: 2rem; padding-bottom: 2.5rem; }
     }
@@ -283,7 +297,25 @@
       </div>
     </main>
 
-    <!-- Minimalist Footer -->
+
+    <!-- Bottom Navigation: public home only; player remains full-screen above it -->
+    <nav id="dramakita-bottom-nav" aria-label="Navigasi utama" class="fixed bottom-0 inset-x-0 z-[45] border-t border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl shadow-[0_-8px_30px_rgba(0,0,0,.12)]">
+      <div class="max-w-xl mx-auto grid grid-cols-6 items-stretch px-1 pt-1.5 pb-[max(.4rem,env(safe-area-inset-bottom))]">
+        <button onclick="navigateBottom('beranda')" data-bottom-nav="beranda" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-brand-500" aria-current="page"><i data-lucide="house" class="w-5 h-5"></i><span>Beranda</span></button>
+        <button onclick="navigateBottom('untukmu')" data-bottom-nav="untukmu" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500"><i data-lucide="sparkles" class="w-5 h-5"></i><span>Untukmu</span></button>
+        <button onclick="navigateBottom('drama')" data-bottom-nav="drama" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500"><i data-lucide="clapperboard" class="w-5 h-5"></i><span>Drama</span></button>
+        <button onclick="navigateBottom('tersimpan')" data-bottom-nav="tersimpan" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500"><i data-lucide="bookmark" class="w-5 h-5"></i><span>Tersimpan</span></button>
+        <button onclick="navigateBottom('gift')" data-bottom-nav="gift" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500"><i data-lucide="gift" class="w-5 h-5"></i><span>Gift</span></button>
+        <button onclick="navigateBottom('akun')" data-bottom-nav="akun" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500"><i data-lucide="user-round" class="w-5 h-5"></i><span>Akun</span></button>
+      </div>
+    </nav>
+    <div id="bottom-nav-sheet" class="hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm items-end justify-center" onclick="if(event.target===this) closeBottomNavSheet()">
+      <section class="w-full max-w-lg rounded-t-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl">
+        <div class="flex items-center justify-between mb-4"><h2 id="bottom-nav-sheet-title" class="font-extrabold text-lg">Akun</h2><button onclick="closeBottomNavSheet()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+        <div id="bottom-nav-sheet-content" class="text-sm text-slate-600 dark:text-slate-300"></div>
+      </section>
+    </div>
+\n    <!-- Minimalist Footer -->
     <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-6 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
       <p>&copy; 2026 <span id="footer-app-name" class="font-semibold text-slate-700 dark:text-slate-300">DramaKita</span> • PWA Short Drama Streaming Platform.</p>
     </footer>
@@ -873,6 +905,10 @@
 
     function getFilteredDramas() {
       let list = state.dramas.filter(d => isValidThumbnailUrl(d.cover));
+      if (state.activeNav === 'tersimpan') {
+        const saved = loadSavedDramaIds();
+        list = list.filter(d => saved.includes(String(d.collection_id)));
+      }
 
       if (state.selectedCategory !== 'Semua') {
         list = list.filter(d => {
@@ -983,6 +1019,7 @@
           ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-600 text-white shadow-sm tracking-wide">INDO MOVIE</span>`
           : (showFree ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-brand-600 text-white shadow-sm">GRATIS</span>` : `<span></span>`);
 
+        const isSaved = loadSavedDramaIds().includes(String(drama.collection_id));
         cardsHtml.push(`
           <article 
             data-drama-card="1"
@@ -999,8 +1036,11 @@
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               
+              <button type="button" onclick="event.stopPropagation(); toggleSavedDrama('${String(drama.collection_id).replace(/'/g, "\\'")}')" aria-label="${isSaved ? 'Hapus dari tersimpan' : 'Simpan drama'}" class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-black/55 backdrop-blur text-white flex items-center justify-center border border-white/20 hover:bg-brand-600 transition">
+                <i data-lucide="${isSaved ? 'bookmark-check' : 'bookmark'}" class="w-4 h-4"></i>
+              </button>
               <!-- Top Badges -->
-              <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1 pointer-events-none">
+              <div class="absolute top-2.5 left-2.5 right-12 flex items-center justify-between gap-1 pointer-events-none">
                 ${topLeftBadge}
                 ${drama.imdbRatingValue ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500 text-slate-950 shadow-sm">★ ${drama.imdbRatingValue}</span>` : (drama.label_hot ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500 text-slate-950 shadow-sm">HOT</span>` : '')}
               </div>
@@ -1046,6 +1086,105 @@
       }
 
       if (window.lucide) lucide.createIcons();
+    }
+
+
+    // Bottom navigation and locally saved drama collection
+    const STORAGE_KEY_SAVED = 'dramakita_saved_drama_v1';
+    function loadSavedDramaIds() {
+      try { const v = JSON.parse(localStorage.getItem(STORAGE_KEY_SAVED) || '[]'); return Array.isArray(v) ? v.map(String) : []; }
+      catch (e) { return []; }
+    }
+    function toggleSavedDrama(id) {
+      const ids = loadSavedDramaIds();
+      const key = String(id);
+      const next = ids.includes(key) ? ids.filter(x => x !== key) : [...ids, key];
+      localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(next));
+      renderDramaGrid();
+      showToast(ids.includes(key) ? 'Drama dihapus dari Tersimpan' : 'Drama disimpan ke koleksi Anda');
+    }
+    function setBottomNavActive(key) {
+      document.querySelectorAll('[data-bottom-nav]').forEach(btn => {
+        const active = btn.dataset.bottomNav === key;
+        btn.classList.toggle('text-brand-500', active);
+        btn.classList.toggle('text-slate-500', !active);
+        btn.setAttribute('aria-current', active ? 'page' : 'false');
+      });
+    }
+    function navigateBottom(key) {
+      if (key === 'gift' || key === 'akun') { openBottomNavSheet(key); return; }
+      state.activeNav = key;
+      if (key === 'beranda' || key === 'untukmu') {
+        state.selectedCategory = 'Semua';
+        state.searchQuery = '';
+        const search = document.getElementById('public-search-input');
+        if (search) search.value = '';
+        if (key === 'untukmu') state.sortBy = 'popular';
+        const sort = document.getElementById('sort-select');
+        if (sort) sort.value = state.sortBy;
+        const title = document.getElementById('active-category-title');
+        if (title) title.textContent = key === 'untukmu' ? 'Rekomendasi Untukmu' : 'Semua Drama';
+        renderCategoryBar();
+        renderDramaGrid();
+        setBottomNavActive(key);
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      } else if (key === 'drama') {
+        state.selectedCategory = 'Semua';
+        renderCategoryBar();
+        renderDramaGrid();
+        setBottomNavActive(key);
+        const target = document.getElementById('active-category-title');
+        if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      } else if (key === 'tersimpan') {
+        state.searchQuery = '';
+        const search = document.getElementById('public-search-input');
+        if (search) search.value = '';
+        state.selectedCategory = 'Semua';
+        renderCategoryBar();
+        renderDramaGrid();
+        const title = document.getElementById('active-category-title');
+        if (title) title.textContent = 'Drama Tersimpan';
+        setBottomNavActive(key);
+        window.scrollTo({top: 0, behavior: 'smooth'});
+        if (!loadSavedDramaIds().length) showToast('Belum ada drama tersimpan. Tekan ikon bookmark pada poster.', 'error');
+      }
+    }
+    function openBottomNavSheet(kind) {
+      const sheet = document.getElementById('bottom-nav-sheet');
+      const title = document.getElementById('bottom-nav-sheet-title');
+      const content = document.getElementById('bottom-nav-sheet-content');
+      if (!sheet || !title || !content) return;
+      if (kind === 'gift') {
+        title.textContent = 'Gift & Hadiah';
+        content.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-br from-amber-500/15 to-rose-500/10 border border-amber-500/20 p-4 mb-4 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center mx-auto mb-3"><i data-lucide="gift" class="w-7 h-7"></i></div>
+            <h3 class="font-bold text-slate-900 dark:text-white text-base">Nikmati hadiah saat menonton</h3>
+            <p class="mt-1 text-xs leading-relaxed">Beberapa episode dapat menyediakan akses hadiah melalui fitur iklan reward. Ketersediaannya mengikuti pengaturan drama dan episode.</p>
+          </div>
+          <button onclick="closeBottomNavSheet(); navigateBottom('drama')" class="w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold py-3">Jelajahi Drama</button>`;
+      } else {
+        title.textContent = 'Akun Saya';
+        const savedCount = loadSavedDramaIds().length;
+        content.innerHTML = `
+          <div class="flex items-center gap-3 rounded-2xl bg-slate-100 dark:bg-slate-800 p-4 mb-4">
+            <div class="w-12 h-12 rounded-full bg-brand-500/15 text-brand-500 flex items-center justify-center"><i data-lucide="user-round" class="w-6 h-6"></i></div>
+            <div><p class="font-bold text-slate-900 dark:text-white">Pengguna DramaKita</p><p class="text-xs">Mode pengunjung · data tersimpan di perangkat ini</p></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="rounded-xl bg-slate-100 dark:bg-slate-800 p-3"><p class="text-xs">Drama tersimpan</p><p class="text-xl font-extrabold text-brand-500">${savedCount}</p></div>
+            <button onclick="toggleTheme()" class="rounded-xl bg-slate-100 dark:bg-slate-800 p-3 text-left"><i data-lucide="sun-moon" class="w-5 h-5 mb-1"></i><p class="font-semibold text-sm">Ganti tema</p></button>
+          </div>
+          <button onclick="closeBottomNavSheet(); triggerPWAInstall()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 py-3 font-bold flex items-center justify-center gap-2"><i data-lucide="download" class="w-4 h-4"></i>Install DramaKita</button>
+          <p class="text-[11px] mt-3 text-center text-slate-400">Login akun belum diaktifkan pada versi ini.</p>`;
+      }
+      sheet.classList.remove('hidden');
+      sheet.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeBottomNavSheet() {
+      const sheet = document.getElementById('bottom-nav-sheet');
+      if (sheet) { sheet.classList.add('hidden'); sheet.classList.remove('flex'); }
     }
 
     // 7. PUBLIC INTERACTION HANDLERS
