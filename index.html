@@ -1122,9 +1122,16 @@
         return;
       }
       if (key === 'hadiah' || key === 'saya') {
+        if (!document.getElementById('player-view').classList.contains('hidden')) finalizeCloseVerticalPlayer();
         setBottomNavActive(key);
         openBottomNavSheet(key === 'hadiah' ? 'gift' : 'akun');
         return;
+      }
+      // Berpindah ke tab Beranda/Daftar harus menutup feed Cuplikan.
+      // Cuplikan hanya dibuka kembali jika pengguna menekan tab Cuplikan secara eksplisit.
+      if ((key === 'temukan' || key === 'daftar') &&
+          !document.getElementById('player-view').classList.contains('hidden')) {
+        finalizeCloseVerticalPlayer();
       }
       state.searchQuery = '';
       const search = document.getElementById('public-search-input');
@@ -1132,7 +1139,7 @@
       state.selectedCategory = 'Semua';
       if (key === 'temukan') {
         const title = document.getElementById('active-category-title');
-        if (title) title.textContent = 'Temukan Drama';
+        if (title) title.textContent = 'Semua Drama';
         renderCategoryBar();
         renderDramaGrid();
         setBottomNavActive(key);
