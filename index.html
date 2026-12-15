@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#050505" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -33,12 +33,12 @@
           },
           colors: {
             brand: {
-              50: '#fff1f2',
-              100: '#ffe4e6',
-              400: '#fb7185',
-              500: '#f43f5e',
-              600: '#e11d48',
-              700: '#be123c',
+              50: '#fffbea',
+              100: '#fff3b0',
+              400: '#ffe45c',
+              500: '#facc15',
+              600: '#eab308',
+              700: '#a16207',
             }
           }
         }
@@ -183,6 +183,41 @@
     @media (min-width: 1280px) {
       #drama-grid { gap: 1.35rem !important; }
       #public-view main { padding-top: 2rem; padding-bottom: 2.5rem; }
+    }
+
+
+    /* DramaKita black & yellow visual refresh */
+    body, #public-view { background:#050505 !important; color:#f8fafc; }
+    #public-view > header { background:#050505 !important; border-color:#242424 !important; }
+    #public-view > header input, #sort-select { background:#171717 !important; color:#f8fafc !important; border:1px solid #333 !important; }
+    #public-view main { background:#050505 !important; }
+    #active-category-title { color:#facc15 !important; }
+    #drama-count-badge { background:#facc15 !important; color:#111 !important; }
+    #api-source-badge { background:rgba(250,204,21,.14) !important; color:#facc15 !important; }
+    #drama-grid article { background:#111 !important; border-color:#292929 !important; }
+    #drama-grid article:hover { border-color:#facc15 !important; }
+    #drama-grid article h3 { color:#fff !important; }
+    #drama-grid article p { color:#a3a3a3 !important; }
+    #dramakita-bottom-nav { background:#050505 !important; border-color:#333 !important; }
+    .bottom-nav-item { color:#a3a3a3 !important; font-size:.72rem !important; }
+    .bottom-nav-item i { width:1.45rem !important; height:1.45rem !important; font-size:1.2rem !important; }
+    .bottom-nav-item[aria-current="page"], .bottom-nav-item.text-yellow-400 { color:#facc15 !important; }
+    #public-view footer { background:#080808 !important; border-color:#252525 !important; color:#a3a3a3 !important; }
+    #public-view > header h1 { color:#fff !important; }
+    #public-view > header > div:first-child > :nth-child(1) > div:first-child { background:#facc15 !important; color:#111 !important; box-shadow:0 8px 24px rgba(250,204,21,.18); }
+    #public-view > header > div:first-child > :nth-child(3) button { background:#171717 !important; color:#facc15 !important; border:1px solid #333; }
+    #empty-state { color:#a3a3a3; }
+    #empty-state i { color:#facc15 !important; }
+    @media(max-width:639px) {
+      #public-view > header > div:first-child > :nth-child(1) h1 { font-size:1.25rem !important; }
+      #public-view > header > div:first-child > :nth-child(1) span { font-size:.68rem !important; }
+      #public-view > header > div:first-child > :nth-child(3) button { width:46px; height:46px; }
+      #public-view > header > div:first-child > :nth-child(3) button i { font-size:1.15rem !important; }
+      #drama-grid { gap:.85rem !important; }
+      #drama-grid article h3 { font-size:.82rem !important; }
+      #drama-grid article p { font-size:.72rem !important; }
+      .bottom-nav-item { font-size:.68rem !important; gap:.45rem !important; padding:.65rem .15rem !important; }
+      .bottom-nav-item i { font-size:1.35rem !important; width:1.55rem !important; height:1.55rem !important; }
     }
 
   </style>
@@ -2333,7 +2368,7 @@
       applySettingsToPublicUI();
       renderCategoryBar();
       renderDramaGrid();
-      
+    }
 
     function applySettingsToPublicUI() {
       const headerEl = document.getElementById('header-app-name');
@@ -2351,8 +2386,9 @@
       const isDark = html.classList.contains('dark');
       const icon = document.getElementById('theme-icon');
       if (icon) {
-        icon.classList.toggle('fa-sun', isDark); icon.classList.toggle('fa-moon', !isDark);
-        
+        icon.classList.toggle('fa-sun', isDark);
+        icon.classList.toggle('fa-moon', !isDark);
+      }
     }
 
     function showToast(message, type = 'success') {
