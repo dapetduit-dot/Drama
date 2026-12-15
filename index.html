@@ -1115,10 +1115,10 @@
       if (key === 'cuplikan') {
         setBottomNavActive(key);
         closeBottomNavSheet();
-        const firstDrama = state.dramas.find(d => isValidThumbnailUrl(d.cover));
-        if (!firstDrama) { showToast('Drama sedang dimuat. Coba beberapa saat lagi.', 'info'); return; }
-        // Cuplikan starts playing the first available drama from episode 1.
-        openVerticalPlayer(firstDrama.collection_id, 1);
+        const previewList = state.dramas.filter(d => isValidThumbnailUrl(d.cover));
+        if (!previewList.length) { showToast('Drama sedang dimuat. Coba beberapa saat lagi.', 'info'); return; }
+        // Cuplikan adalah feed antarjudul: setiap slide memulai Episode 1 judul berikutnya.
+        openDramaPreviewFeed(previewList);
         return;
       }
       if (key === 'hadiah' || key === 'saya') {
@@ -1249,6 +1249,8 @@
 
     // 8. FULL-SCREEN TIKTOK / SHORT-DRAMA VERTICAL PLAYER
     let episodeObserver = null;
+    let isDramaPreviewFeed = false;
+    let previewFeedDramas = [];
     let playerAutoHideTimer = null;
 
     function resetPlayerUiAutoHideTimer() {
@@ -1282,6 +1284,8 @@
     }
 
     async function openVerticalPlayer(collectionId, startEpisode = 1) {
+      isDramaPreviewFeed = false;
+      previewFeedDramas = [];
       const drama = state.dramas.find(d => d.collection_id === collectionId);
       if (!drama) return;
 
@@ -1364,6 +1368,115 @@
         }
       } catch (err) {
         console.warn('Info detail API:', err.message);
+      }
+    }
+
+    async function openDramaPreviewFeed(dramas) {
+      isDramaPreviewFeed = true;
+      previewFeedDramas = dramas.slice();
+      state.activeDrama = previewFeedDramas[0] || null;
+      state.currentEpisodeIndex = 0;
+      const playerView = document.getElementById('player-view');
+      const container = document.getElementById('tiktok-feed-container');
+      if (!playerView || !container || !previewFeedDramas.length) return;
+      playerView.classList.remove('hidden');
+      showPlayerUiOverlay();
+      document.body.style.overflow = 'hidden';
+      document.getElementById('episode-drawer').classList.add('hidden');
+      document.getElementById('player-header-title').textContent = 'Cuplikan Drama';
+      document.getElementById('player-header-ep').textContent = 'Episode 1';
+      renderDramaPreviewFeedSlides();
+      if (window.lucide) lucide.createIcons();
+      const first = container.querySelector('[data-slide-idx="0"]');
+      if (first) first.scrollIntoView({behavior:'auto'});
+      await loadDramaPreviewSlide(0);
+    }
+
+    function renderDramaPreviewFeedSlides() {
+      const container = document.getElementById('tiktok-feed-container');
+      if (!container) return;
+      container.innerHTML = previewFeedDramas.map((drama, idx) => `
+        <section class="tiktok-slide relative w-full bg-black flex items-center justify-center overflow-hidden" data-slide-idx="${idx}">
+          <img src="${drama.cover}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-35 blur-md scale-105 pointer-events-none">
+          <video id="feed-video-${idx}" class="relative z-10 w-full h-full object-contain bg-black" playsinline webkit-playsinline loop crossorigin="anonymous" poster="${drama.cover}" onclick="togglePlayerUiOverlay()"></video>
+          <div id="slide-loader-${idx}" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/50 pointer-events-none">
+            <div class="w-10 h-10 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mb-2"></div>
+            <p id="slide-status-${idx}" class="text-xs font-medium text-white/90 px-4 text-center">Memuat Episode 1...</p>
+          </div>
+          <div id="slide-pause-icon-${idx}" class="hidden absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
+            <button onclick="event.stopPropagation(); toggleSlideVideoPlay(${idx})" class="pointer-events-auto w-14 h-14 rounded-full bg-black/60 border border-white/20 flex items-center justify-center text-white"><i data-lucide="play" class="w-7 h-7 fill-current"></i></button>
+          </div>
+          <div class="player-ui-overlay absolute right-3 bottom-24 z-30 flex flex-col items-center gap-4">
+            <button onclick="event.stopPropagation(); toggleSlideVideoPlay(${idx})" class="flex flex-col items-center gap-1 text-white">
+              <div class="w-10 h-10 rounded-full bg-black/50 border border-white/15 flex items-center justify-center"><i id="slide-btn-playicon-${idx}" data-lucide="pause" class="w-5 h-5"></i></div>
+              <span id="slide-btn-playtext-${idx}" class="text-[10px] font-semibold">Jeda</span>
+            </button>
+            <button onclick="event.stopPropagation(); if (${idx + 1} < previewFeedDramas.length) scrollToEpisodeSlide(${idx + 1})" class="flex flex-col items-center gap-1 text-white">
+              <div class="w-10 h-10 rounded-full bg-black/50 border border-white/15 flex items-center justify-center"><i data-lucide="chevron-up" class="w-5 h-5"></i></div>
+              <span class="text-[10px] font-semibold">Drama berikutnya</span>
+            </button>
+          </div>
+          <div class="player-ui-overlay absolute bottom-0 inset-x-0 z-20 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-4 pt-12 pointer-events-none">
+            <div class="pr-14 space-y-1.5">
+              <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-brand-600 text-white text-[10px] font-bold">EPISODE 1</span><span class="text-[11px] text-slate-300 font-medium">${formatViews(drama.views)} ditonton</span></div>
+              <h3 class="font-bold text-sm sm:text-base text-white leading-snug line-clamp-2">${drama.title}</h3>
+              <p class="text-xs text-slate-300 line-clamp-2">${drama.description || 'Tonton cuplikan Episode 1. Geser ke atas untuk drama berikutnya.'}</p>
+              <div class="pt-1 flex items-center gap-1.5 text-[10px] text-white/60"><i data-lucide="chevrons-up" class="w-3.5 h-3.5 animate-bounce text-brand-400"></i><span>Geser ke atas untuk judul drama berikutnya</span></div>
+            </div>
+          </div>
+        </section>
+      `).join('');
+      setupSlideIntersectionObserver();
+    }
+
+    async function loadDramaPreviewSlide(idx) {
+      const drama = previewFeedDramas[idx];
+      const video = document.getElementById(`feed-video-${idx}`);
+      const loader = document.getElementById(`slide-loader-${idx}`);
+      const status = document.getElementById(`slide-status-${idx}`);
+      if (!drama || !video || video.dataset.loaded === '1' || video.dataset.loading === '1') return;
+      video.dataset.loading = '1';
+      if (loader) loader.classList.remove('hidden');
+      if (status) status.textContent = 'Memuat Episode 1...';
+      try {
+        const base = state.settings.apiBaseUrl.replace(/\/$/, '');
+        let path = state.settings.endpoints.getEpisode;
+        if (drama.source === 'dramabox' && path === '/pinedrama/get-episode') path = '/dramabox/allepisode';
+        const firstChapter = drama.chapters && drama.chapters[0] ? drama.chapters[0] : null;
+        const chapterId = (firstChapter && firstChapter.episode_id) || drama.firstChapterId || '';
+        const params = new URLSearchParams({
+          series_id: drama.collection_id, collection_id: drama.collection_id,
+          bookId: drama.collection_id, subjectId: drama.collection_id, id: chapterId || drama.collection_id,
+          chapterId, episode_id: chapterId, episode: '1', index: '1', lang: state.settings.apiLang
+        });
+        const res = await fetch(appendApiKeyToUrl(`${base}${path}?${params.toString()}`), {headers:getApiHeaders()});
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const data = json.data || json;
+        let streamUrl = null;
+        if (Array.isArray(data)) {
+          const ep = data[0] || {};
+          const cdns = ep.cdnList || [];
+          const cdn = cdns.find(c => c.isDefault === 1) || cdns[0];
+          const paths = cdn && cdn.videoPathList ? cdn.videoPathList : [];
+          const quality = paths.find(v => v.isDefault === 1) || paths[0];
+          streamUrl = (quality && quality.videoPath) || ep.video_url || ep.play_url || ep.url;
+        } else {
+          streamUrl = data.url || data.video_url || data.play_url || data.stream_url ||
+            (data.playUrl && data.playUrl.playUrl) ||
+            (data.video && (data.video.url || data.video.play_url)) ||
+            (Array.isArray(data.qualities) && data.qualities[0] && data.qualities[0].url);
+        }
+        if (!streamUrl) throw new Error('URL stream Episode 1 tidak tersedia');
+        video.dataset.loaded = '1';
+        video.dataset.loading = '0';
+        if (loader) loader.classList.add('hidden');
+        attachStreamToVideo(video, streamUrl, idx);
+      } catch (err) {
+        video.dataset.loading = '0';
+        if (status) status.textContent = 'Video belum tersedia. Coba geser ke drama berikutnya.';
+        if (loader) loader.classList.remove('hidden');
+        console.warn('Cuplikan Episode 1:', drama.title, err.message);
       }
     }
 
@@ -1518,6 +1631,23 @@
       episodeObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.target.dataset.slideIdx === undefined) return;
+          if (isDramaPreviewFeed) {
+            const previewIdx = Number(entry.target.dataset.slideIdx);
+            const previewVideo = document.getElementById(`feed-video-${previewIdx}`);
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
+              state.currentEpisodeIndex = previewIdx;
+              state.activeDrama = previewFeedDramas[previewIdx] || null;
+              if (state.activeDrama) {
+                document.getElementById('player-header-title').textContent = state.activeDrama.title;
+                document.getElementById('player-header-ep').textContent = 'Episode 1';
+              }
+              showPlayerUiOverlay();
+              loadDramaPreviewSlide(previewIdx);
+            } else if (previewVideo) {
+              previewVideo.pause();
+            }
+            return;
+          }
           const idx = Number(entry.target.dataset.slideIdx);
           const video = document.getElementById(`feed-video-${idx}`);
 
@@ -1548,6 +1678,7 @@
     }
 
     async function loadAndPlaySlideVideo(idx) {
+      if (isDramaPreviewFeed) return loadDramaPreviewSlide(idx);
       const ep = state.activeEpisodeList[idx];
       const drama = state.activeDrama;
       const video = document.getElementById(`feed-video-${idx}`);
@@ -1896,9 +2027,8 @@
       }
 
       videoEl.onended = () => {
-        if (idx + 1 < state.activeEpisodeList.length) {
-          scrollToEpisodeSlide(idx + 1);
-        }
+        const feedLength = isDramaPreviewFeed ? previewFeedDramas.length : state.activeEpisodeList.length;
+        if (idx + 1 < feedLength) scrollToEpisodeSlide(idx + 1);
       };
     }
 
@@ -1936,6 +2066,7 @@
     }
 
     function renderDrawerEpisodes() {
+      if (isDramaPreviewFeed) return;
       const grid = document.getElementById('drawer-episode-grid');
       if (!grid) return;
       grid.innerHTML = state.activeEpisodeList.map((ep, idx) => {
@@ -1996,6 +2127,8 @@
     }
 
     function finalizeCloseVerticalPlayer() {
+      isDramaPreviewFeed = false;
+      previewFeedDramas = [];
       clearTimeout(playerAutoHideTimer);
       clearInterval(rewardedTimerInterval);
       if (episodeObserver) episodeObserver.disconnect();
