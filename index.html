@@ -11,7 +11,7 @@
   <title>DramaKita - Streaming Drama Pendek China</title>
   
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com"></script>\n  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -179,7 +179,27 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-200">
 
-  <!-- Toast Notification Container -->
+
+    <div id="account-auth-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="auth-heading">
+      <section class="w-full max-w-md rounded-3xl bg-[#111] border border-white/10 text-white p-5 sm:p-7 shadow-2xl max-h-[90dvh] overflow-y-auto">
+        <div class="flex items-center justify-between mb-5"><div><p class="text-xs tracking-widest text-yellow-400 font-bold">DRAMAKITA ACCOUNT</p><h2 id="auth-heading" class="text-2xl font-extrabold mt-1">Selamat datang</h2></div><button onclick="closeAccountAuth()" class="w-9 h-9 rounded-full bg-white/10" aria-label="Tutup">×</button></div>
+        <div class="grid grid-cols-2 rounded-xl bg-white/10 p-1 mb-5"><button id="auth-tab-login" onclick="setAuthMode('login')" class="rounded-lg py-2 text-sm font-bold bg-yellow-400 text-black">Masuk</button><button id="auth-tab-signup" onclick="setAuthMode('signup')" class="rounded-lg py-2 text-sm font-bold text-white/60">Daftar</button></div>
+        <div class="grid grid-cols-1 gap-2 mb-5">
+          <button onclick="signInDramaProvider('google')" class="rounded-xl bg-white text-black py-3 font-bold text-sm flex justify-center gap-3 items-center"><span class="text-lg">G</span>Lanjutkan dengan Google / Gmail</button>
+          <button onclick="signInDramaProvider('facebook')" class="rounded-xl bg-[#1877F2] text-white py-3 font-bold text-sm flex justify-center gap-3 items-center"><span class="text-lg">f</span>Lanjutkan dengan Facebook</button>
+          <button onclick="signInDramaProvider('tiktok')" class="rounded-xl bg-[#252525] border border-white/15 text-white py-3 font-bold text-sm flex justify-center gap-3 items-center"><span class="text-lg">♪</span>Lanjutkan dengan TikTok</button>
+        </div>
+        <div class="flex items-center gap-3 text-[10px] text-white/35 mb-4"><span class="h-px bg-white/10 flex-1"></span>ATAU DENGAN EMAIL<span class="h-px bg-white/10 flex-1"></span></div>
+        <form id="account-auth-form" onsubmit="submitAccountAuth(event)" class="space-y-3">
+          <input id="auth-name" type="text" autocomplete="name" placeholder="Nama lengkap" class="hidden w-full rounded-xl bg-white/10 border border-white/10 px-4 py-3 text-sm outline-none focus:border-yellow-400">
+          <input id="auth-email" type="email" required autocomplete="email" placeholder="Alamat Gmail / email" class="w-full rounded-xl bg-white/10 border border-white/10 px-4 py-3 text-sm outline-none focus:border-yellow-400">
+          <input id="auth-password" type="password" required minlength="6" autocomplete="current-password" placeholder="Kata sandi (minimal 6 karakter)" class="w-full rounded-xl bg-white/10 border border-white/10 px-4 py-3 text-sm outline-none focus:border-yellow-400">
+          <button id="auth-submit" type="submit" class="w-full rounded-xl bg-yellow-400 text-black py-3 font-extrabold text-sm">Masuk</button>
+        </form>
+        <button onclick="sendAccountPasswordReset()" class="mt-3 w-full text-xs text-white/50 underline">Lupa kata sandi?</button>
+        <p class="mt-5 text-[10px] leading-relaxed text-white/35 text-center">Dengan melanjutkan, Anda menyetujui Syarat Layanan dan Kebijakan Privasi DramaKita.</p>
+      </section>
+    </div>\n  <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
@@ -318,7 +338,7 @@
         <button onclick="navigateBottom('temukan')" data-bottom-nav="temukan" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i data-lucide="compass" class="w-5 h-5"></i><span>Temukan</span></button>
         <button onclick="navigateBottom('hadiah')" data-bottom-nav="hadiah" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i data-lucide="gift" class="w-5 h-5"></i><span>Hadiah</span></button>
         <button onclick="navigateBottom('daftar')" data-bottom-nav="daftar" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i data-lucide="bookmark" class="w-5 h-5"></i><span>Daftar Saya</span></button>
-        <button onclick="navigateBottom('saya')" data-bottom-nav="saya" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i data-lucide="user-round" class="w-5 h-5"></i><span>Saya</span></button>
+        <button onclick="navigateBottom('saya')" data-bottom-nav="saya" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 text-white/55"><i data-lucide="user-round" class="w-5 h-5"></i><span>Akun</span></button>
       </div>
     </nav>
     <div id="bottom-nav-sheet" class="hidden fixed inset-0 z-[35] items-stretch justify-center" aria-live="polite">
@@ -1277,7 +1297,7 @@
         content.className='flex-1 overflow-y-auto text-sm text-slate-700';
         renderRewardCenter();
       } else {
-        sheet.classList.add('profile-page'); title.textContent='Saya';
+        sheet.classList.add('profile-page'); title.textContent='Akun';
         content.className='flex-1 overflow-y-auto text-sm text-slate-200';
         renderProfilePage();
       }
@@ -1292,9 +1312,9 @@
       content.innerHTML=`
         <div class="max-w-3xl mx-auto px-5 pt-6">
           <div class="flex items-center justify-between mb-6"><span class="text-xs text-white/40">PROFIL PENGGUNA</span><button onclick="toggleTheme()" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center" aria-label="Pengaturan"><i data-lucide="settings" class="w-5 h-5"></i></button></div>
-          <div class="flex items-center gap-4">
+          <div id="account-identity" class="flex items-center gap-4">
             <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-indigo-700 flex items-center justify-center text-2xl font-black">D</div>
-            <div class="min-w-0"><h2 class="text-xl sm:text-2xl font-extrabold truncate">Pengguna DramaKita</h2><p class="text-sm text-white/50 mt-1">Akun tamu · ID lokal</p><span class="inline-flex mt-2 rounded-full bg-white/10 px-3 py-1 text-[10px] text-white/60">GUEST MEMBER</span></div>
+            <div class="min-w-0"><h2 id="account-display-name" class="text-xl sm:text-2xl font-extrabold truncate">Pengunjung</h2><p id="account-display-email" class="text-sm text-white/50 mt-1">Belum login · Mode pengunjung</p><span class="inline-flex mt-2 rounded-full bg-white/10 px-3 py-1 text-[10px] text-white/60">GUEST MEMBER</span></div>
           </div>
           <div class="grid grid-cols-2 gap-3 mt-7">
             <button onclick="showToast('Keanggotaan VIP belum tersedia.')" class="rounded-2xl bg-gradient-to-br from-purple-300 to-purple-600 text-slate-950 text-left p-4 min-h-32"><span class="text-xs font-bold">DISKON MEMBER</span><b class="block text-xl mt-2">Jadi VIP</b><span class="text-xs">Fitur keanggotaan segera hadir ›</span></button>
@@ -1308,7 +1328,7 @@
             <div class="flex gap-2 mt-4"><span class="rounded-full bg-yellow-400 text-black px-4 py-2 text-xs font-bold">SEMUA</span><span class="rounded-full bg-white/10 px-4 py-2 text-xs text-white/60">Tersimpan</span></div>
             <p class="text-xs text-white/40 mt-6 mb-1">Drama tersimpan · ${saved.length}</p>${history}
           </div>
-          <div class="mt-7 pb-5 space-y-2"><button onclick="triggerPWAInstall()" class="w-full rounded-xl bg-white/10 py-3 text-sm font-semibold flex items-center justify-center gap-2"><i data-lucide="download" class="w-4 h-4"></i>Install DramaKita</button><button onclick="showToast('Login dan sinkronisasi akun belum diaktifkan.')" class="w-full rounded-xl border border-white/10 py-3 text-sm text-white/60">Login / Daftar akun (segera hadir)</button><p class="text-center text-[10px] text-white/30 pt-3">DramaKita · Mode pengunjung. Riwayat akun belum disinkronkan ke server.</p></div>
+          <div class="mt-7 pb-5 space-y-2"><button onclick="triggerPWAInstall()" class="w-full rounded-xl bg-white/10 py-3 text-sm font-semibold flex items-center justify-center gap-2"><i data-lucide="download" class="w-4 h-4"></i>Install DramaKita</button><button onclick="openAccountAuth()" class="w-full rounded-xl bg-yellow-400 text-black py-3 text-sm font-extrabold">Login / Daftar</button><p class="text-center text-[10px] text-white/30 pt-3">Masuk untuk menyinkronkan koleksi dan reward di berbagai perangkat.</p></div>
         </div>`;
       if(window.lucide)lucide.createIcons();
     }
@@ -1322,7 +1342,73 @@
       if(sheet){sheet.classList.add('hidden');sheet.classList.remove('flex','gift-page','profile-page');}
     }
 
-    // 7. PUBLIC INTERACTION HANDLERS
+
+    // Supabase Auth: isi URL dan publishable/anon key setelah project DramaKita ditentukan.
+    const DRAMAKITA_SUPABASE_URL = '';
+    const DRAMAKITA_SUPABASE_ANON_KEY = '';
+    let dramaSupabaseClient = null;
+    let accountAuthMode = 'login';
+    function getDramaSupabase() {
+      if (dramaSupabaseClient) return dramaSupabaseClient;
+      if (!DRAMAKITA_SUPABASE_URL || !DRAMAKITA_SUPABASE_ANON_KEY || !window.supabase?.createClient) return null;
+      dramaSupabaseClient = window.supabase.createClient(DRAMAKITA_SUPABASE_URL, DRAMAKITA_SUPABASE_ANON_KEY);
+      return dramaSupabaseClient;
+    }
+    function openAccountAuth() {
+      const modal=document.getElementById('account-auth-modal'); if(!modal)return;
+      modal.classList.remove('hidden'); modal.classList.add('flex'); setAuthMode('login');
+    }
+    function closeAccountAuth() {
+      const modal=document.getElementById('account-auth-modal'); if(modal){modal.classList.add('hidden');modal.classList.remove('flex');}
+    }
+    function setAuthMode(mode) {
+      accountAuthMode=mode==='signup'?'signup':'login';
+      const signup=accountAuthMode==='signup';
+      document.getElementById('auth-name').classList.toggle('hidden',!signup);
+      document.getElementById('auth-name').required=signup;
+      document.getElementById('auth-password').autocomplete=signup?'new-password':'current-password';
+      document.getElementById('auth-heading').textContent=signup?'Buat akun DramaKita':'Selamat datang';
+      document.getElementById('auth-submit').textContent=signup?'Daftar sekarang':'Masuk';
+      document.getElementById('auth-tab-login').className='rounded-lg py-2 text-sm font-bold '+(!signup?'bg-yellow-400 text-black':'text-white/60');
+      document.getElementById('auth-tab-signup').className='rounded-lg py-2 text-sm font-bold '+(signup?'bg-yellow-400 text-black':'text-white/60');
+    }
+    async function signInDramaProvider(provider) {
+      if(provider==='tiktok') { showToast('Login TikTok memerlukan aplikasi OAuth TikTok dan endpoint callback khusus. Belum diaktifkan.', 'info'); return; }
+      const client=getDramaSupabase();
+      if(!client) { showToast('Supabase Auth belum dikonfigurasi. Hubungkan project DramaKita dan aktifkan provider Google/Facebook.', 'error'); return; }
+      const {error}=await client.auth.signInWithOAuth({provider,options:{redirectTo:location.origin}});
+      if(error)showToast(error.message,'error');
+    }
+    async function submitAccountAuth(event) {
+      event.preventDefault();
+      const client=getDramaSupabase();
+      if(!client){showToast('Supabase Auth belum dikonfigurasi. Login belum dapat diproses.', 'error');return;}
+      const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;
+      const result=accountAuthMode==='signup'
+        ? await client.auth.signUp({email,password,options:{data:{full_name:document.getElementById('auth-name').value.trim()},emailRedirectTo:location.origin}})
+        : await client.auth.signInWithPassword({email,password});
+      if(result.error){showToast(result.error.message,'error');return;}
+      if(accountAuthMode==='signup'){showToast('Pendaftaran berhasil. Periksa email untuk verifikasi.');return;}
+      closeAccountAuth();showToast('Berhasil masuk ke DramaKita.');
+      renderProfilePage();
+    }
+    async function sendAccountPasswordReset() {
+      const client=getDramaSupabase(),email=document.getElementById('auth-email').value.trim();
+      if(!client){showToast('Supabase Auth belum dikonfigurasi.','error');return;}
+      if(!email){showToast('Masukkan email terlebih dahulu.','error');return;}
+      const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin});
+      showToast(error?error.message:'Tautan reset kata sandi telah dikirim.');
+    }
+    async function refreshAccountSession() {
+      const client=getDramaSupabase(); if(!client)return;
+      const {data}=await client.auth.getUser();
+      const user=data?.user;
+      const name=user?.user_metadata?.full_name||user?.email?.split('@')[0]||'Pengguna DramaKita';
+      const heading=document.getElementById('account-display-name'),emailEl=document.getElementById('account-display-email');
+      if(heading)heading.textContent=user?name:'Pengunjung';
+      if(emailEl)emailEl.textContent=user?.email||'Belum login · Mode pengunjung';
+    }
+\n    // 7. PUBLIC INTERACTION HANDLERS
     function selectCategory(cat) {
       state.selectedCategory = cat;
       renderCategoryBar();
