@@ -2,7 +2,7 @@
 <html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -78,6 +78,76 @@
     body {
       -webkit-tap-highlight-color: transparent;
     }
+
+    /* Responsive layout refinement: preserve existing features */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { width: 100%; min-width: 0; }
+    body { overflow-x: hidden; }
+    img, video, iframe { max-width: 100%; }
+    #public-view { width: 100%; min-width: 0; overflow-x: clip; }
+    #public-view > header, #public-view main, #public-view footer { min-width: 0; }
+    #drama-grid { width: 100%; min-width: 0; }
+    #drama-grid > article { min-width: 0; }
+    #drama-grid article h3 { overflow-wrap: anywhere; }
+    #category-bar { min-width: 0; overscroll-behavior-x: contain; }
+    #toast-container { right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); max-width: calc(100vw - 2rem); }
+    #toast-container > * { max-width: 100%; overflow-wrap: anywhere; }
+
+    @media (max-width: 639px) {
+      #public-view > header > div:first-child {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "brand actions" "search search";
+        align-items: center; gap: 0.7rem 0.6rem;
+        height: auto !important; min-height: 0;
+        padding: 0.8rem 0.85rem;
+      }
+      #public-view > header > div:first-child > :nth-child(1) { grid-area: brand; min-width: 0; gap: 0.5rem; }
+      #public-view > header > div:first-child > :nth-child(1) h1 { font-size: clamp(1rem, 4.8vw, 1.2rem); }
+      #public-view > header > div:first-child > :nth-child(1) span { font-size: 0.58rem; letter-spacing: 0.08em; }
+      #public-view > header > div:first-child > :nth-child(2) { grid-area: search; width: 100%; max-width: none; margin: 0; }
+      #public-view > header > div:first-child > :nth-child(2) input { min-height: 42px; font-size: 0.875rem; }
+      #public-view > header > div:first-child > :nth-child(3) { grid-area: actions; min-width: 0; gap: 0.35rem; }
+      #public-view > header > div:first-child > :nth-child(3) button { min-height: 40px; min-width: 40px; padding: 0.6rem; justify-content: center; }
+      #public-view > header > div:first-child > :nth-child(3) button span { display: none !important; }
+      #category-bar { padding-left: 0.85rem; padding-right: 0.85rem; gap: 0.5rem; }
+      #category-bar > * { flex: 0 0 auto; max-width: 78vw; }
+      #public-view main { padding: 1.15rem 0.85rem 2rem !important; }
+      #public-view main > div:first-child { align-items: stretch; gap: 0.75rem; }
+      #public-view main > div:first-child > :first-child { min-width: 0; flex-wrap: wrap; row-gap: 0.35rem; }
+      #active-category-title { font-size: 0.95rem; }
+      #api-source-badge { font-size: 0.55rem; }
+      #sort-select { max-width: 100%; min-height: 40px; }
+      #drama-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.8rem !important; }
+      #drama-grid article { border-radius: 1rem; }
+      #drama-grid article > div:last-child { padding: 0.7rem; }
+      #drama-grid article h3 { font-size: 0.76rem; line-height: 1.35; }
+      #drama-grid article p { font-size: 0.68rem; }
+      #drama-grid article .absolute.bottom-0 { padding: 0.55rem; padding-top: 2rem; }
+      #drama-grid article .absolute.bottom-0 span { font-size: 0.62rem; }
+      #adsense-home-banner-container, #adsense-footer-banner-container { max-width: 100%; }
+      #adsense-anchor-sticky { padding-left: 0.5rem; padding-right: 0.5rem; }
+      #episode-drawer > div:last-child { padding: 1rem; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+      #drawer-episode-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      #player-top-overlay { padding-left: 0.75rem; padding-right: 0.75rem; }
+    }
+    @media (max-width: 360px) {
+      #public-view > header > div:first-child { padding-left: 0.65rem; padding-right: 0.65rem; }
+      #public-view > header > div:first-child > :nth-child(3) { gap: 0.2rem; }
+      #drama-grid { gap: 0.6rem !important; }
+      #drama-grid article > div:last-child { padding: 0.55rem; }
+      #drama-grid article h3 { font-size: 0.7rem; }
+    }
+    @media (min-width: 640px) and (max-width: 900px) {
+      #drama-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      #public-view > header > div:first-child { gap: 0.6rem; }
+      #public-view > header > div:first-child > :nth-child(2) { margin-left: 0; margin-right: 0; }
+    }
+    @media (min-width: 1280px) {
+      #drama-grid { gap: 1.35rem !important; }
+      #public-view main { padding-top: 2rem; padding-bottom: 2.5rem; }
+    }
+
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-200">
